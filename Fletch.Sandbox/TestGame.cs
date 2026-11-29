@@ -10,8 +10,6 @@ namespace Fletch.Sandbox
 
         public void Initialize(IGameContext context)
         {
-            context.Rendering.FontFactory.RegisterFamily("Roboto", Path.Combine(context.PathProvider.AssetFolderDirectory,"Roboto-VariableFont_wdth,wght.ttf"));
-
             levelOne = new LevelOne(context);
         }
 

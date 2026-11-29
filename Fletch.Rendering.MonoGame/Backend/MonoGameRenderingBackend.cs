@@ -1,5 +1,7 @@
-﻿using Fletch.Core.EngineConfig;
+﻿using Fletch.Core.Diagnostics;
+using Fletch.Core.EngineConfig;
 using Fletch.Core.Math.Geometry;
+using Fletch.Rendering.Abstractions.Assets;
 using Fletch.Rendering.Abstractions.Backends;
 using Fletch.Rendering.Abstractions.Cameras;
 using Fletch.Rendering.Abstractions.Drawing;
@@ -47,6 +49,23 @@ namespace Fletch.Rendering.MonoGame.Backend
         private ICamera? currentCamera;
 
         private BoxingViewportAdapter viewportAdapter;
+
+        private readonly IFletchContextLogger<MonoGameTextureFactory> textureFactoryLogger;
+        private readonly ITextureAssetProvider textureAssetProvider;
+        private readonly IFletchContextLogger<MonoGameFontFactory> fontFactoryLogger;
+        private readonly IFontAssetProvider fontAssetProvider;
+
+        public MonoGameRenderingBackend(
+            IFletchContextLogger<MonoGameTextureFactory> textureFactoryLogger,
+            ITextureAssetProvider textureAssetProvider,
+            IFletchContextLogger<MonoGameFontFactory> fontFactoryLogger,
+            IFontAssetProvider fontAssetProvider)
+        {
+            this.textureFactoryLogger = textureFactoryLogger;
+            this.textureAssetProvider = textureAssetProvider;
+            this.fontFactoryLogger = fontFactoryLogger;
+            this.fontAssetProvider = fontAssetProvider;
+        }
 
         /// <summary>
         /// Gets the primary <see cref="ISpriteBatcher"/> used for batched 2D rendering.
@@ -100,9 +119,9 @@ namespace Fletch.Rendering.MonoGame.Backend
 
             spriteBatcher = new MonoGameSpriteBatcher(graphicsDevice);
 
-            textureFactory = new MonoGameTextureFactory(graphicsDevice);
+            textureFactory = new MonoGameTextureFactory(graphicsDevice, textureFactoryLogger, textureAssetProvider);
 
-            fontFactory = new MonoGameFontFactory();
+            fontFactory = new MonoGameFontFactory(fontAssetProvider, fontFactoryLogger);
 
             renderTargetFactory = new MonoGameRenderTargetFactory(graphicsDevice);
 

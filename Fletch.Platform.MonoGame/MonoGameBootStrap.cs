@@ -1,4 +1,6 @@
 ﻿using Fletch.Assets.Audio.Providers;
+using Fletch.Assets.Fonts.Providers;
+using Fletch.Assets.Textures.Providers;
 using Fletch.Audio.Abstractions.Assets;
 using Fletch.Audio.Abstractions.Backend;
 using Fletch.Audio.Silk.NET.OpenAL.Backend;
@@ -26,6 +28,7 @@ using Fletch.Platform.MonoGame.Diagnostics;
 using Fletch.Platform.MonoGame.Lifecycle;
 using Fletch.Platform.MonoGame.Paths;
 using Fletch.Platform.MonoGame.Window;
+using Fletch.Rendering.Abstractions.Assets;
 using Fletch.Rendering.Abstractions.Backends;
 using Fletch.Rendering.Abstractions.Managers;
 using Fletch.Rendering.API;
@@ -84,6 +87,8 @@ namespace Fletch.Platform.MonoGame
 
             // Asset Providers
             services.AddSingleton<IAudioAssetProvider, AudioAssetProvider>();
+            services.AddSingleton<IFontAssetProvider, FontAssetProvider>();
+            services.AddSingleton<ITextureAssetProvider, TextureAssetProvider>();
 
             // Platform context container
             services.AddSingleton<IPlatformContext, MonoGamePlatformContext>();

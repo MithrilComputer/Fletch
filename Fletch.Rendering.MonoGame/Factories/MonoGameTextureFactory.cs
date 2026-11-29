@@ -1,5 +1,8 @@
-﻿using Fletch.Rendering.Abstractions.Factories;
+﻿using Fletch.Core.Diagnostics;
+using Fletch.Rendering.Abstractions.Assets;
+using Fletch.Rendering.Abstractions.Factories;
 using Fletch.Rendering.Abstractions.Resources;
+using Fletch.Rendering.Model.TextureData;
 using Fletch.Rendering.MonoGame.Resources;
 using Microsoft.Xna.Framework.Graphics;
 using FletchColor = Fletch.Core.Colors.Color;
@@ -31,32 +34,31 @@ namespace Fletch.Rendering.MonoGame.Factories
 
         private readonly Dictionary<string, ITexture> textureCache = new Dictionary<string, ITexture>();
 
+        private readonly IFletchContextLogger<MonoGameTextureFactory> logger;
+
+        private readonly ITextureAssetProvider textureAssetProvider;
+
         private bool isDisposed;
 
-        /// <summary>
-        /// A single 1x1 white pixel texture.
-        /// Useful for drawing rectangles, lines, and debug shapes.
-        /// Owned and disposed by this factory.
-        /// </summary>
+        /// <inheritdoc/>
         public ITexture SinglePixelTexture { get; }
 
         /// <summary>
         /// Creates the texture factory and immediately constructs the 1x1 white pixel texture.
         /// </summary>
-        public MonoGameTextureFactory(GraphicsDevice graphicsDevice)
+        public MonoGameTextureFactory(GraphicsDevice graphicsDevice, IFletchContextLogger<MonoGameTextureFactory> logger, ITextureAssetProvider textureAssetProvider)
         {
             this.graphicsDevice = graphicsDevice;
+
+            this.logger = logger;
+            this.textureAssetProvider = textureAssetProvider;
 
             Texture2D pixelTexture = new Texture2D(graphicsDevice, 1, 1);
             pixelTexture.SetData([XnaColor.White]);
             SinglePixelTexture = new MonoGameTexture(pixelTexture);
         }
 
-        /// <summary>
-        /// Creates a texture completely filled with a single color.
-        /// The caller owns the returned texture and is responsible for disposing it.
-        /// These textures are NOT cached.
-        /// </summary>
+        /// <inheritdoc/>
         public ITexture CreateSolidColor(int width, int height, FletchColor color)
         {
             Texture2D texture = new Texture2D(graphicsDevice, width, height);
@@ -75,10 +77,7 @@ namespace Fletch.Rendering.MonoGame.Factories
             return new MonoGameTexture(texture);
         }
 
-        /// <summary>
-        /// Loads a texture from a path. Supports any format that Texture2D.FromStream does.
-        /// Loaded textures are cached and owned by the factory.
-        /// </summary>
+        /// <inheritdoc/>
         public ITexture Load(string path)
         {
             if (textureCache.TryGetValue(path, out ITexture? cachedTexture))
@@ -92,11 +91,18 @@ namespace Fletch.Rendering.MonoGame.Factories
             return fletchTexture;
         }
 
-        // Loads a Texture2D from a file using a FileStream, will have other ways to load in future.
         private Texture2D LoadTextureFromFile(string path)
         {
-            using FileStream stream = File.OpenRead(path);
-            return Texture2D.FromStream(graphicsDevice, stream);
+            TextureData? data = textureAssetProvider.GetTextureData(path);
+
+            if(data == null)
+                throw new NullReferenceException();
+
+            Texture2D texture = new Texture2D(graphicsDevice, data.Value.Width, data.Value.Height, false, SurfaceFormat.Color);
+
+            texture.SetData(data.Value.Data);
+
+            return texture;
         }
 
         public void Dispose()
