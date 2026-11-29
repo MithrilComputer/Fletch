@@ -38,7 +38,7 @@ namespace Fletch.Rendering.MonoGame.Backend
 
         private MonoGameRenderTargetFactory renderTargetFactory;
 
-        private MonoGameFileStreamTextureFactory textureFactory;
+        private MonoGameTextureFactory textureFactory;
 
         private GameWindow gameWindow;
 
@@ -100,7 +100,7 @@ namespace Fletch.Rendering.MonoGame.Backend
 
             spriteBatcher = new MonoGameSpriteBatcher(graphicsDevice);
 
-            textureFactory = new MonoGameFileStreamTextureFactory(graphicsDevice);
+            textureFactory = new MonoGameTextureFactory(graphicsDevice);
 
             fontFactory = new MonoGameFontFactory();
 

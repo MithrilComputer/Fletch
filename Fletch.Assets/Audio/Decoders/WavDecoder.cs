@@ -40,7 +40,7 @@ namespace Fletch.Assets.Audio.Decoders
                 throw new NotSupportedException("WAV file is too large.");
             }
 
-            short[] samples = new short[(int)totalSampleCount];
+            short[] samples = new short[(int)totalSampleCount]; // TODO Fix later, I have two arrays byte[] and short[] dont need to hold both copies 
 
             ulong framesRead = drwav.ReadPcmFramesS16(
                 (uint)totalFrameCount,

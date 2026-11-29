@@ -9,6 +9,7 @@
   <ItemGroup>
     <Folder Include="Abstractions\" />
     <Folder Include="Facade\" />
+    <Folder Include="Fonts\Abstractions\" />
     <Folder Include="Model\" />
   </ItemGroup>
 
@@ -19,6 +20,8 @@
   <ItemGroup>
     <ProjectReference Include="..\Fletch.Audio\Fletch.Audio.csproj" />
     <ProjectReference Include="..\Fletch.Core\Fletch.Core.csproj" />
+    <ProjectReference Include="..\Fletch.Platform\Fletch.Platform.csproj" />
+    <ProjectReference Include="..\Fletch.Rendering\Fletch.Rendering.csproj" />
   </ItemGroup>
 
 </Project>

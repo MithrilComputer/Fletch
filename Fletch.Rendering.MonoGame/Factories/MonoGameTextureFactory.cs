@@ -20,7 +20,7 @@ namespace Fletch.Rendering.MonoGame.Factories
     /// - provides a reusable single-pixel white texture
     /// </para>
     /// </summary>
-    internal sealed class MonoGameFileStreamTextureFactory : ITextureFactory, IDisposable
+    internal sealed class MonoGameTextureFactory : ITextureFactory, IDisposable
     {
         /// <summary>
         /// Graphics device required to allocate GPU textures.
@@ -29,8 +29,7 @@ namespace Fletch.Rendering.MonoGame.Factories
         /// </summary>
         private readonly GraphicsDevice graphicsDevice;
 
-
-        private readonly Dictionary<string, ITexture> textureCache = new();
+        private readonly Dictionary<string, ITexture> textureCache = new Dictionary<string, ITexture>();
 
         private bool isDisposed;
 
@@ -44,7 +43,7 @@ namespace Fletch.Rendering.MonoGame.Factories
         /// <summary>
         /// Creates the texture factory and immediately constructs the 1x1 white pixel texture.
         /// </summary>
-        public MonoGameFileStreamTextureFactory(GraphicsDevice graphicsDevice)
+        public MonoGameTextureFactory(GraphicsDevice graphicsDevice)
         {
             this.graphicsDevice = graphicsDevice;
 
@@ -77,7 +76,7 @@ namespace Fletch.Rendering.MonoGame.Factories
         }
 
         /// <summary>
-        /// Loads a texture from a file path. Supports any format that Texture2D.FromStream does.
+        /// Loads a texture from a path. Supports any format that Texture2D.FromStream does.
         /// Loaded textures are cached and owned by the factory.
         /// </summary>
         public ITexture Load(string path)

@@ -4,24 +4,16 @@ namespace Fletch.Platform.MonoGame.Paths
 {
     internal class MonoGamePathProvider : IPathProvider
     {
-        /// <summary>
-        /// Gets the root directory for application data (saves, settings).
-        /// </summary>
+        /// <inheritdoc/>
         public string AppDataPath { get; }
 
-        /// <summary>
-        /// Gets the directory used for cached data (temporary, regenerable).
-        /// </summary>
+        /// <inheritdoc/>
         public string CachePath { get; }
 
-        /// <summary>
-        /// Gets the directory used for log files.
-        /// </summary>
+        /// <inheritdoc/>
         public string LogsPath { get; }
 
-        /// <summary>
-        /// Gets the root directory for game assets.
-        /// </summary>
+        /// <inheritdoc/>
         public string AssetFolderDirectory { get; }
 
         /// <inheritdoc/>

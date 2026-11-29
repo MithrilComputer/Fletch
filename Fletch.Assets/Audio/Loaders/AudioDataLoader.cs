@@ -5,11 +5,11 @@ namespace Fletch.Assets.Audio.Loaders
 {
     internal class AudioDataLoader
     {
-        private readonly List<IAudioDecoder> audioDecoders;
+        private readonly IEnumerable<IAudioDecoder> audioDecoders;
 
         public AudioDataLoader(IEnumerable<IAudioDecoder> audioDecoders)
         {
-            this.audioDecoders = audioDecoders.ToList();
+            this.audioDecoders = audioDecoders;
         }
 
         public PCMAudioData Load(string path)

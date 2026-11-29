@@ -23,15 +23,17 @@
         /// <summary>
         /// Gets the root directory for game assets.
         /// </summary>
-        public string AssetFolderDirectory { get; }
+        string AssetFolderDirectory { get; }
 
         /// <summary>
-        /// Resolves an asset relative path into a normalized
-        /// absolute path using the application's asset directory.
-        /// Absolute paths are also supported.
+        /// Resolves an asset-relative path against the application's asset directory.
+        /// Fully qualified absolute paths are normalized without changing their base directory.
         /// </summary>
         /// <param name="path">The relative or absolute asset path.</param>
         /// <returns>The normalized absolute path.</returns>
+        /// <remarks>
+        /// This method does not verify whether the asset exists.
+        /// </remarks>
         string ResolveAssetPath(string path);
     }
 }
