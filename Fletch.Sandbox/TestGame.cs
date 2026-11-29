@@ -1,6 +1,5 @@
 ﻿using Fletch.Hosting.Abstractions.Contexts;
 using Fletch.Hosting.Abstractions.Game;
-using System.IO;
 
 namespace Fletch.Sandbox
 {

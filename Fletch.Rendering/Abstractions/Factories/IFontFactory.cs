@@ -10,7 +10,7 @@ namespace Fletch.Rendering.Abstractions.Factories
         /// <param name="path">The font asset path.</param>
         /// <param name="size">The font size.</param>
         /// <returns>The requested font.</returns>
-        IFont GetFont(string path, int size);
+        IFont GetFont(string path, int size = 128);
 
         /// <summary>
         /// Attempts to retrieve or create a font.

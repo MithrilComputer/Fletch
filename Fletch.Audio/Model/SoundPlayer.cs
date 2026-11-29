@@ -171,7 +171,7 @@ namespace Fletch.Audio.Model
         /// <exception cref="InvalidOperationException">
         /// Thrown when this sound player is not initialized.
         /// </exception>
-        public void PlaySound()
+        public void PlaySound() //TODO Make it sync its state before playing
         {
             ObjectDisposedException.ThrowIf(disposed, this);
 

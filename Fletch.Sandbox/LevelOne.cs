@@ -98,13 +98,13 @@ namespace Fletch.Sandbox
 
             textObject.Transform.LocalPosition = new Vector2(0f, 3f);
 
-            IFont font = fontFactory.GetFont("Roboto.ttf", 128);
+            IFont font = fontFactory.GetFont("Roboto.ttf");
 
             textRenderer = textObject.AddComponent<WorldTextRenderer>();
 
             textRenderer.Font = font;
 
-            textRenderer.FontSize = 2f;
+            textRenderer.FontSize = 1f;
 
             textRenderer.Color = Color.Red;
 
