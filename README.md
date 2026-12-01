@@ -9,7 +9,6 @@
 </p>
 
 ![C#](https://img.shields.io/badge/Language-C%23-68217A?style=for-the-badge)
-![.NET](https://img.shields.io/badge/Framework-.NET-512BD4?style=for-the-badge&logo=dotnet)
 ![2D](https://img.shields.io/badge/Engine-2D-0078D7?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Active_Development-orange?style=for-the-badge)
 ![Modular](https://img.shields.io/badge/Architecture-Modular-16836E?style=for-the-badge)
