@@ -12,7 +12,7 @@ namespace Fletch.Core.EngineConfig
 
         internal static Vector2Int VirtualResolution { get; } = new Vector2Int(16, 9); // Should never change
 
-        internal static float WorldUnitsAcrossScreen { get; } = 20; // Should never change
+        internal static float WorldUnitsAcrossScreenHeight { get; } = 10; // Should never change
 
         public static Color ClearColor { get; } = Color.Black; //TODO Temp, per camera settings
 

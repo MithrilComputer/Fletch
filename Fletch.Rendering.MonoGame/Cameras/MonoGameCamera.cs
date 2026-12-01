@@ -137,7 +137,7 @@ namespace Fletch.Rendering.MonoGame.Cameras
 
         private SysMatrix WorldToVirtualMatrix()
         {
-            float worldToPixelsScale = (EngineConfig.VirtualResolution.X / EngineConfig.WorldUnitsAcrossScreen) * zoom;
+            float worldToPixelsScale = VirtualHeight / EngineConfig.WorldUnitsAcrossScreenHeight * zoom;
 
             var view =
                 SysMatrix.CreateTranslation(-position) *

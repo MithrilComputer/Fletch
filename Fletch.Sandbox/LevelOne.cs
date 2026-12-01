@@ -230,6 +230,8 @@ namespace Fletch.Sandbox
             camera.AddComponent<AudioListener>();
 
             camera2D.SamplerMode = SamplerMode.Point;
+
+            camera2D.Zoom = 0.889f; // TODO world size def change, bandaid fix, will deal with later
         }
     }
 }

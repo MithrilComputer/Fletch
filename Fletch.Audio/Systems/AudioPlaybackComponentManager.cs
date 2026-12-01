@@ -92,59 +92,64 @@ namespace Fletch.Audio.Systems
 
             foreach (SoundPlayer soundPlayer in soundPlayers.Items)
             {
-                if (soundPlayer.ParentAudioSource == null)
-                {
-                    continue;
-                }
-
-                if (soundPlayer.SourceHandle == null)
-                {
-                    continue;
-                }
-
-                if(soundPlayer.DirtyFlags == 0)
-                {
-                    continue;
-                }
-
-                if((soundPlayer.DirtyFlags & SoundPlayerDirtyFlags.Position) != 0)
-                {
-                    Vector2 position = soundPlayer.ParentAudioSource.GameObject.Transform.WorldPosition;
-                    SetPlayerPositionCommand setPositionCommand = new SetPlayerPositionCommand(soundPlayer.SourceHandle, position);
-
-                    audioBackend.SendCommand(setPositionCommand);
-                }
-
-                if ((soundPlayer.DirtyFlags & SoundPlayerDirtyFlags.Pitch) != 0)
-                {
-                    SetPlayerPitchCommand pitchCommand = new SetPlayerPitchCommand(soundPlayer.SourceHandle, soundPlayer.Pitch);
-
-                    audioBackend.SendCommand(pitchCommand);
-                }
-
-                if ((soundPlayer.DirtyFlags & SoundPlayerDirtyFlags.Looping) != 0)
-                {
-                    SetPlayerLoopingCommand loopingCommand = new SetPlayerLoopingCommand(soundPlayer.SourceHandle, soundPlayer.IsLooping);
-
-                    audioBackend.SendCommand(loopingCommand);
-                }
-
-                if ((soundPlayer.DirtyFlags & SoundPlayerDirtyFlags.Volume) != 0)
-                {
-                    SetPlayerVolumeCommand volumeCommand = new SetPlayerVolumeCommand(soundPlayer.SourceHandle, soundPlayer.Volume);
-
-                    audioBackend.SendCommand(volumeCommand);
-                }
-
-                if ((soundPlayer.DirtyFlags & SoundPlayerDirtyFlags.Spatialization) != 0)
-                {
-                    SetIsPlayerSpatialCommand spatialCommand = new SetIsPlayerSpatialCommand(soundPlayer.SourceHandle, soundPlayer.IsSpatial);
-
-                    audioBackend.SendCommand(spatialCommand);
-                }
-
-                soundPlayer.ClearDirty();
+                UpdateSoundPlayer(soundPlayer);
             }
+        }
+
+        public void UpdateSoundPlayer(SoundPlayer soundPlayer)
+        {
+            if (soundPlayer.ParentAudioSource == null)
+            {
+                return;
+            }
+
+            if (soundPlayer.SourceHandle == null)
+            {
+                return;
+            }
+
+            if (soundPlayer.DirtyFlags == 0)
+            {
+                return;
+            }
+
+            if ((soundPlayer.DirtyFlags & SoundPlayerDirtyFlags.Position) != 0)
+            {
+                Vector2 position = soundPlayer.ParentAudioSource.GameObject.Transform.WorldPosition;
+                SetPlayerPositionCommand setPositionCommand = new SetPlayerPositionCommand(soundPlayer.SourceHandle, position);
+
+                audioBackend.SendCommand(setPositionCommand);
+            }
+
+            if ((soundPlayer.DirtyFlags & SoundPlayerDirtyFlags.Pitch) != 0)
+            {
+                SetPlayerPitchCommand pitchCommand = new SetPlayerPitchCommand(soundPlayer.SourceHandle, soundPlayer.Pitch);
+
+                audioBackend.SendCommand(pitchCommand);
+            }
+
+            if ((soundPlayer.DirtyFlags & SoundPlayerDirtyFlags.Looping) != 0)
+            {
+                SetPlayerLoopingCommand loopingCommand = new SetPlayerLoopingCommand(soundPlayer.SourceHandle, soundPlayer.IsLooping);
+
+                audioBackend.SendCommand(loopingCommand);
+            }
+
+            if ((soundPlayer.DirtyFlags & SoundPlayerDirtyFlags.Volume) != 0)
+            {
+                SetPlayerVolumeCommand volumeCommand = new SetPlayerVolumeCommand(soundPlayer.SourceHandle, soundPlayer.Volume);
+
+                audioBackend.SendCommand(volumeCommand);
+            }
+
+            if ((soundPlayer.DirtyFlags & SoundPlayerDirtyFlags.Spatialization) != 0)
+            {
+                SetIsPlayerSpatialCommand spatialCommand = new SetIsPlayerSpatialCommand(soundPlayer.SourceHandle, soundPlayer.IsSpatial);
+
+                audioBackend.SendCommand(spatialCommand);
+            }
+
+            soundPlayer.ClearDirty();
         }
 
         /// <summary>

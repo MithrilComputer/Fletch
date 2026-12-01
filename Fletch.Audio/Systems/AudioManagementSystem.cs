@@ -172,6 +172,8 @@ namespace Fletch.Audio.Systems
                 return;
             }
 
+            audioPlaybackComponentManager.UpdateSoundPlayer(soundPlayer);
+
             audioPlaybackComponentManager.PlaySoundPlayer(soundPlayer);
         }
 
