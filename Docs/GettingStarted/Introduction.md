@@ -18,7 +18,7 @@ A graphical editor is planned for the future. However current development effort
 Before getting started, it's helpfull to understand a few fundamental concepts that is used througout Fletch.
 
 - **Scenes**: Manage collections of SceneObjects and their associted systems.
-- **SceneObjects**: Simaler to Unity, ever game object in Fletch is a SceneObject. SceneObjects can have Components attached to them to provide functionality.
+- **SceneObjects**: Simaler to Unity, every game object in Fletch is a SceneObject. SceneObjects can have Components attached to them to provide functionality.
 - **GameObjects**: GameObjects are a type of SceneObject that represent objects in the game world, specificaly they represent world space objects.
 - **UIObjects**: UIObjects are a type of SceneObject that represent objects in the user interface, specificaly they represent screen space objects.
 - **Componets**: Components are attached to SceneObjects, They provide functionality to the Object. Components can be added, removed, and configured at runtime.
