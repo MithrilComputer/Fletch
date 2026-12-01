@@ -35,6 +35,8 @@ This means No quaterions, weird raycasting, seperate components for 3D and 2D, e
 - Input: SDL2 Through MonoGame
 
 ## Getting Started
+New to Fletch? Start here [Introduction](Docs/GettingStarted/Introduction.md) to learn about the engine and its core concepts.
+
 A Fletch Application is started through the FletchApplication entry point. This is where the engine is initialized, and the main game loop is started.
 
     FletchOptions options = new FletchOptions
