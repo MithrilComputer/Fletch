@@ -15,7 +15,7 @@ namespace Fletch.Sandbox
         private static long previousGen1;
         private static long previousGen2;
 
-        private const double HitchThresholdMs = 5.0;
+        private const double HitchThresholdMs = 4.0d;
         private const int MaxHitchSamples = 128;
 
         private static int lastFrameGen0;
