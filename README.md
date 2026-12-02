@@ -15,7 +15,7 @@
 ![License](https://img.shields.io/github/license/MithrilComputer/Fletch?style=for-the-badge)
 ![Last Commit](https://img.shields.io/github/last-commit/MithrilComputer/Fletch?style=for-the-badge)
 
-Fletch is a lightweight, code first purely 2D game engine written in C#.
+Fletch is a lightweight, purely 2D game engine written in C#.
 The main goal of Fletch is to provide a very simple and understandable engine for beginners, and flexable enough for advanced developers.
 
 The development style at the current stage is very much like a code first Unity2D. I designed it this way so that new devs using Fletch can get started realtively quickly and easily.
