@@ -75,7 +75,7 @@ Screen space rendering, UI components and expanded developer documentation are c
 
 The Fletch.Sandbox project serves as a rough practical demonstration of the engine's existing capabilities, more will be added as development progresses.
 
- <br>
+<br>
 
 ## AI Disclosure 
 Fletch is a human developed, and AI assisted project. AI is primarily use for Troublshooting, Generating XML documentation, and discussing ideas.

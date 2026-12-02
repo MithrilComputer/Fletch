@@ -46,23 +46,21 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fletch.Application", "Fletc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fletch.Sandbox", "Fletch.Sandbox\Fletch.Sandbox.csproj", "{AC9FC2BC-A748-698C-C1DE-901663540E8F}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Docs", "Docs", "{5B65902C-26D2-48C5-8244-B968C27E0335}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Docs", "Docs", "{DE4C4351-771E-44A5-BEE2-D57BB0069C0C}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "GettingStarted", "GettingStarted", "{4A3C78A9-3D5E-49DA-8694-7D78E68036BE}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "GettingStarted", "GettingStarted", "{B999EAF7-A433-4F98-913E-6CF0F0CBC598}"
+	ProjectSection(SolutionItems) = preProject
+		Docs\GettingStarted\Installation.md = Docs\GettingStarted\Installation.md
+		Docs\GettingStarted\Introduction.md = Docs\GettingStarted\Introduction.md
+	EndProjectSection
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Architecture", "Architecture", "{20135941-6DA0-4661-9D98-E339F0202ACF}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Fundamentals", "Fundamentals", "{9A5D79B3-D832-4CD6-8CA1-D87E9CB91125}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Rendering", "Rendering", "{DDC7ABEC-B398-4B23-B380-501736181017}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Physics", "Physics", "{4C669127-2EC4-493B-845D-00460F04187F}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Input", "Input", "{0FDB8DD8-AA13-4F3B-8668-8B06BBC4E9A2}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Audio", "Audio", "{62872DCB-EC06-4357-BD90-D3F3D5F0084E}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UI", "UI", "{65E237EE-DEE3-4324-8637-744843372411}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Images", "Images", "{B640BAE5-83DE-4ECB-BDE6-0287215196A1}"
+	ProjectSection(SolutionItems) = preProject
+		Docs\Images\NoBorderAndDropShadow.png = Docs\Images\NoBorderAndDropShadow.png
+		Docs\Images\NoBorderAndDropShadow200.png = Docs\Images\NoBorderAndDropShadow200.png
+		Docs\Images\NoBorderAndDropShadow400.png = Docs\Images\NoBorderAndDropShadow400.png
+		Docs\Images\NoBorderAndDropShadow600.png = Docs\Images\NoBorderAndDropShadow600.png
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -295,14 +293,8 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{4A3C78A9-3D5E-49DA-8694-7D78E68036BE} = {5B65902C-26D2-48C5-8244-B968C27E0335}
-		{20135941-6DA0-4661-9D98-E339F0202ACF} = {5B65902C-26D2-48C5-8244-B968C27E0335}
-		{9A5D79B3-D832-4CD6-8CA1-D87E9CB91125} = {5B65902C-26D2-48C5-8244-B968C27E0335}
-		{DDC7ABEC-B398-4B23-B380-501736181017} = {5B65902C-26D2-48C5-8244-B968C27E0335}
-		{4C669127-2EC4-493B-845D-00460F04187F} = {5B65902C-26D2-48C5-8244-B968C27E0335}
-		{0FDB8DD8-AA13-4F3B-8668-8B06BBC4E9A2} = {5B65902C-26D2-48C5-8244-B968C27E0335}
-		{62872DCB-EC06-4357-BD90-D3F3D5F0084E} = {5B65902C-26D2-48C5-8244-B968C27E0335}
-		{65E237EE-DEE3-4324-8637-744843372411} = {5B65902C-26D2-48C5-8244-B968C27E0335}
+		{B999EAF7-A433-4F98-913E-6CF0F0CBC598} = {DE4C4351-771E-44A5-BEE2-D57BB0069C0C}
+		{B640BAE5-83DE-4ECB-BDE6-0287215196A1} = {DE4C4351-771E-44A5-BEE2-D57BB0069C0C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {3AB41580-6B90-401E-9070-EA0B92D2699A}
