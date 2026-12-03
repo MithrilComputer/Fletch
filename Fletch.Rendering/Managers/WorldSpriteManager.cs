@@ -2,7 +2,6 @@
 using Fletch.Engine.Model;
 using Fletch.Rendering.Abstractions.Drawing;
 using Fletch.Rendering.Components;
-using Fletch.Rendering.Systems;
 using System.Numerics;
 
 namespace Fletch.Rendering.Managers
@@ -18,40 +17,35 @@ namespace Fletch.Rendering.Managers
 
         public void RegisterRenderer(WorldTextRenderer textRenderer)
         {
-            if (isDisposed)
-                throw new ObjectDisposedException(nameof(WorldSpriteManager));
+            ObjectDisposedException.ThrowIf(isDisposed, this);
 
             textRenderers.MarkToAdd(textRenderer);
         }
 
         public void RegisterRenderer(SpriteRenderer spriteRenderer)
         {
-            if (isDisposed)
-                throw new ObjectDisposedException(nameof(WorldSpriteManager));
+            ObjectDisposedException.ThrowIf(isDisposed, this);
 
             spriteRenderers.MarkToAdd(spriteRenderer);
         }
 
         public void UnregisterRenderer(WorldTextRenderer textRenderer)
         {
-            if (isDisposed)
-                throw new ObjectDisposedException(nameof(WorldSpriteManager));
+            ObjectDisposedException.ThrowIf(isDisposed, this);
 
             textRenderers.MarkToRemove(textRenderer);
         }
 
         public void UnregisterRenderer(SpriteRenderer spriteRenderer)
         {
-            if (isDisposed)
-                throw new ObjectDisposedException(nameof(WorldSpriteManager));
+            ObjectDisposedException.ThrowIf(isDisposed, this);
 
             spriteRenderers.MarkToRemove(spriteRenderer);
         }
 
         public void Refresh()
         {
-            if (isDisposed)
-                throw new ObjectDisposedException(nameof(WorldSpriteManager));
+            ObjectDisposedException.ThrowIf(isDisposed, this);
 
             textRenderers.Refresh();
             spriteRenderers.Refresh();
@@ -59,8 +53,7 @@ namespace Fletch.Rendering.Managers
 
         public void RenderAll(ISpriteBatcher batcher, RectangleFloat visibleArea)
         {
-            if (isDisposed)
-                throw new ObjectDisposedException(nameof(WorldSpriteManager));
+            ObjectDisposedException.ThrowIf(isDisposed, this);
 
             RenderSprites(batcher, visibleArea);
             RenderTexts(batcher, visibleArea);
@@ -68,8 +61,7 @@ namespace Fletch.Rendering.Managers
 
         private void RenderSprites(ISpriteBatcher batcher, RectangleFloat visibleArea)
         {
-            if (isDisposed)
-                throw new ObjectDisposedException(nameof(WorldSpriteManager));
+            ObjectDisposedException.ThrowIf(isDisposed, this);
 
             foreach (SpriteRenderer sprite in spriteRenderers.Items)
             {
@@ -127,8 +119,7 @@ namespace Fletch.Rendering.Managers
 
         private void RenderTexts(ISpriteBatcher batcher, RectangleFloat visibleArea)
         {
-            if (isDisposed)
-                throw new ObjectDisposedException(nameof(WorldSpriteManager));
+            ObjectDisposedException.ThrowIf(isDisposed, this);
 
             foreach (WorldTextRenderer textRenderer in textRenderers.Items)
             {
@@ -235,7 +226,7 @@ namespace Fletch.Rendering.Managers
         public void Dispose()
         {
             if (isDisposed)
-                throw new ObjectDisposedException(nameof(WorldSpriteManager));
+                return;
 
             isDisposed = true;
 

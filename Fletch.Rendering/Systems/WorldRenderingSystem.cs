@@ -48,7 +48,7 @@ namespace Fletch.Rendering.Systems
 
             base.AttachToScene(scene);
 
-            scene.SystemManager.RegisterSystem(this, SystemExecutionOrder.Rendering, 0);
+            scene.SystemManager.RegisterSystem(this, SystemExecutionOrder.WorldRender, 0);
 
             scene.AddSystemComponentRegistration(typeof(SpriteRenderer), OnSpriteRendererChange);
             scene.AddSystemComponentRegistration(typeof(WorldTextRenderer), OnWorldTextRendererChange);

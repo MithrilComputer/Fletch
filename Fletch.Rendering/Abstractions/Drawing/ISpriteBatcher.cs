@@ -17,18 +17,31 @@ namespace Fletch.Rendering.Abstractions.Drawing
         /// Begins a new sprite batch.
         /// </summary>
         /// <param name="transformMatrix">
-        /// The transform applied to all sprites in this batch, typically your camera matrix.
+        /// The transform applied to all sprites in this batch.
+        /// </param>
+        /// <param name="sortMode">
+        /// The sprite sorting mode used to render.
         /// </param>
         /// <param name="blendMode">
-        /// The blending mode used when drawing sprites in this batch. Alpha is the default.
+        /// The blending mode used when drawing sprites in this batch.
         /// </param>
         /// <param name="samplerMode">
-        /// The texture sampling mode used when scaling textures (linear or point).
+        /// The texture sampling mode used when scaling textures.
         /// </param>
-        void Begin(Matrix3x2 transformMatrix, BlendMode blendMode = BlendMode.Alpha, SamplerMode samplerMode = SamplerMode.Linear);
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if a batch is already open. Call <see cref="End"/> before calling <see cref="Begin"/> again.
+        /// </exception>
+        /// <remarks>
+        /// A batch must be opened with <see cref="Begin"/> before any <see cref="Draw"/> calls can be made.
+        /// Rendering state set here remains active until <see cref="End"/> is called.
+        /// </remarks>
+        void Begin(Matrix3x2 transformMatrix,
+            SpriteOrderMode sortMode = SpriteOrderMode.FrontToBack,
+            BlendMode blendMode = BlendMode.Alpha,
+            SamplerMode samplerMode = SamplerMode.Linear);
 
         /// <summary>
-        /// Ends the currently active sprite batch and flushes all queued draw calls to the GPU.
+        /// Ends the currently active sprite batch.
         /// </summary>
         void End();
 

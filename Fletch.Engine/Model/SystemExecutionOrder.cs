@@ -16,9 +16,9 @@
 
         RenderPrep = 600,
 
-        Rendering = 700,
+        WorldRender = 700,
 
-        UIRenderingPass = 710,
+        UIRender = 710,
 
         EndOfFrame = 800
     }

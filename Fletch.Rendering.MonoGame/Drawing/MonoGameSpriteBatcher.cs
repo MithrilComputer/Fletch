@@ -20,9 +20,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
     {
         private readonly SpriteBatch spriteBatch;
 
-        /// <summary>
-        /// If a sprite batch is currently open between a <see cref="Begin"/> and <see cref="End"/> call.
-        /// </summary>
+        /// <inheritdoc/>
         public bool IsBatchOpen { get; private set; }
 
         public MonoGameSpriteBatcher(GraphicsDevice graphicsDevice)
@@ -30,33 +28,21 @@ namespace Fletch.Rendering.MonoGame.Drawing
             spriteBatch = new SpriteBatch(graphicsDevice);
         }
 
-        /// <summary>
-        /// Begins a new sprite batch.
-        /// </summary>
-        /// <param name="transformMatrix">
-        /// The transform applied to all sprites in this batch, typically your camera matrix.
-        /// </param>
-        /// <param name="blendMode">
-        /// The blending mode used when drawing sprites in this batch. Alpha is the default.
-        /// </param>
-        /// <param name="samplerMode">
-        /// The texture sampling mode used when scaling textures (linear or point).
-        /// </param>
-        /// <exception cref="InvalidOperationException">
-        /// Thrown if a batch is already open. Call <see cref="End"/> before calling <see cref="Begin"/> again.
-        /// </exception>
-        /// <remarks>
-        /// A batch must be opened with <see cref="Begin"/> before any <see cref="Draw"/> calls can be made.
-        /// Rendering state set here remains active until <see cref="End"/> is called.
-        /// </remarks>
-        public void Begin(Matrix3x2 transformMatrix, BlendMode blendMode = BlendMode.Alpha, SamplerMode samplerMode = SamplerMode.Linear)
+        /// <inheritdoc/>
+        public void Begin(
+            Matrix3x2 transformMatrix,
+            SpriteOrderMode sortMode = SpriteOrderMode.FrontToBack,
+            BlendMode blendMode = BlendMode.Alpha,
+            SamplerMode samplerMode = SamplerMode.Linear)
         {
             if (IsBatchOpen)
                 throw new InvalidOperationException("Begin called while a batch is already open. Call End() first.");
 
-            var blendState = ConvertFromFletchType(blendMode);
+            BlendState blendState = ConvertFromFletchType(blendMode);
 
-            var samplerState = ConvertFromFletchType(samplerMode);
+            SamplerState samplerState = ConvertFromFletchType(samplerMode);
+
+            SpriteSortMode sortState = ConvertFromFletchType(sortMode);
 
             XnaMatrix transform = new XnaMatrix(
                 transformMatrix.M11, transformMatrix.M12, 0, 0,
@@ -65,7 +51,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
                 transformMatrix.M31, transformMatrix.M32, 0, 1);
 
             spriteBatch.Begin(
-                sortMode: SpriteSortMode.FrontToBack,
+                sortMode: sortState,
                 blendState: blendState,
                 samplerState: samplerState,
                 depthStencilState: DepthStencilState.None,
@@ -77,15 +63,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
             IsBatchOpen = true;
         }
 
-        /// <summary>
-        /// Ends the currently active sprite batch and flushes all queued draw calls to the GPU.
-        /// </summary>
-        /// <exception cref="InvalidOperationException">
-        /// Thrown if no batch is currently open. Call <see cref="Begin"/> before calling <see cref="End"/>.
-        /// </exception>
-        /// <remarks>
-        /// After calling <see cref="End"/>, no more sprites may be drawn until <see cref="Begin"/> is called again.
-        /// </remarks>
+        /// <inheritdoc/>
         public void End()
         {
             if (!IsBatchOpen)
@@ -94,41 +72,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
             IsBatchOpen = false;
         }
 
-        /// <summary>
-        /// Draws a textured sprite to the active sprite batch.
-        /// </summary>
-        /// <param name="texture">
-        /// The texture to draw. Must be an <see cref="ITexture"/> instance created by this rendering backend.
-        /// </param>
-        /// <param name="position">
-        /// The world-space position of the sprite’s origin, after rotation and scaling are applied.
-        /// </param>
-        /// <param name="sourceRectangle">
-        /// The portion of the texture to draw. If <c>null</c>, the entire texture is used.
-        /// </param>
-        /// <param name="color">
-        /// The color tint to apply to the sprite. Use <c>Color.White</c> to draw without tint.
-        /// </param>
-        /// <param name="rotation">
-        /// Rotation of the sprite in radians, applied around <paramref name="origin"/>.
-        /// </param>
-        /// <param name="origin">
-        /// The point within the sprite that acts as the rotation and scaling origin,
-        /// specified in texture pixel coordinates (top-left is 0,0).
-        /// </param>
-        /// <param name="scale">
-        /// The non-uniform scale applied to the sprite on the X and Y axes.
-        /// </param>
-        /// <param name="layerDepth">
-        /// Sorting depth of the sprite within the current batch. Values closer to 1 are drawn on top
-        /// when using SpriteSortMode.BackToFront, and closer to 0 when using FrontToBack.
-        /// </param>
-        /// <exception cref="InvalidOperationException">
-        /// Thrown if called when a batch has not been begun with <see cref="Begin"/>.
-        /// </exception>
-        /// <remarks>
-        /// This method requires an open batch created with <see cref="Begin"/> and will throw if none is active
-        /// </remarks>
+        /// <inheritdoc/>
 #pragma warning disable S107 // Method has many parameters by design
         public void Draw(
             ITexture texture,
@@ -178,16 +122,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
                 );
         }
 
-        /// <summary>
-        /// Draws a texture at the given position with a color tint and explicit layer depth.
-        /// </summary>
-        /// <param name="texture">The texture to draw.</param>
-        /// <param name="position">The world-space position of the sprite.</param>
-        /// <param name="color">The color tint to apply.</param>
-        /// <param name="layerDepth">The depth sorting value within the current sprite batch.</param>
-        /// <remarks>
-        /// This overload draws the full texture without rotation, using an origin of (0,0) and unit scale.
-        /// </remarks>
+        /// <inheritdoc/>
         public void Draw(ITexture texture,
             SystemVector position,
             FletchColor color,
@@ -205,19 +140,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
                 spriteEffect: spriteEffect);
         }
 
-        /// <summary>
-        /// Draws a sub-region of a texture at the given position.
-        /// </summary>
-        /// <param name="texture">The texture containing the region to draw.</param>
-        /// <param name="position">The world-space position of the sprite.</param>
-        /// <param name="sourceRectangle">
-        /// The region of the texture to draw, typically used for sprite sheets or tile maps.
-        /// </param>
-        /// <param name="color">The color tint to apply.</param>
-        /// <param name="layerDepth">Optional depth sorting value within the batch.</param>
-        /// <remarks>
-        /// This overload does not apply rotation and uses a unit scale.
-        /// </remarks>
+        /// <inheritdoc/>
         public void Draw(
             ITexture texture,
             SystemVector position,
@@ -237,21 +160,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
                 spriteEffect: spriteEffect);
         }
 
-        /// <summary>
-        /// Draws a specified region of a texture scaled to a destination rectangle.
-        /// </summary>
-        /// <param name="texture">The texture to draw from.</param>
-        /// <param name="destinationRectangle">
-        /// The rectangle, in world space, that the source region will be scaled into.
-        /// </param>
-        /// <param name="sourceRectangle">
-        /// The region of the texture to draw, typically used for sprite sheets or UI atlases.
-        /// </param>
-        /// <param name="color">The color tint to apply.</param>
-        /// <param name="layerDepth">Optional depth sorting value within the batch.</param>
-        /// <remarks>
-        /// This overload allows independently choosing a source region and destination rectangle, useful for UI and 9-slice rendering.
-        /// </remarks>
+        /// <inheritdoc/>
         public void Draw(
             ITexture texture,
             RectangleFloat destinationRectangle,
@@ -273,32 +182,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
                 spriteEffect: spriteEffect);
         }
 
-        /// <summary>
-        /// Draws a texture so that it is stretched to exactly fill the specified destination rectangle.
-        /// </summary>
-        /// <param name="texture">
-        /// The texture to draw. Must be a texture created by this rendering backend.
-        /// </param>
-        /// <param name="destinationRectangle">
-        /// The rectangle in world or screen space that the texture will be stretched to fill.
-        /// </param>
-        /// <param name="color">
-        /// The color tint to apply to the texture. Use white to draw without tint.
-        /// </param>
-        /// <param name="sourceRectangle">
-        /// Optional region of the texture to draw. If null, the entire texture is used.
-        /// </param>
-        /// <param name="layerDepth">
-        /// Depth sorting value within the current sprite batch.
-        /// </param>
-        /// <param name="spriteEffect">
-        /// Optional sprite flip effect applied during drawing.
-        /// </param>
-        /// <remarks>
-        /// This overload uses SpriteBatch's destination-rectangle draw path, providing
-        /// pixel-perfect stretching behavior. The texture will be scaled to fill the
-        /// rectangle exactly, without requiring manual scale calculations.
-        /// </remarks>
+        /// <inheritdoc/>
         public void DrawToRect(
             ITexture texture,
             RectangleFloat destinationRectangle,
@@ -330,17 +214,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
             );
         }
 
-        /// <summary>
-        /// Draws a string of text using the specified font, position, rotation, scale, color, and layer depth.
-        /// </summary>
-        /// <param name="font">The font resource to use when rendering the text.</param>
-        /// <param name="text">The text string to render.</param>
-        /// <param name="position">The position of the text in the active coordinate space.</param>
-        /// <param name="rotation">The rotation angle, in radians.</param>
-        /// <param name="scale">The scale factor for the text.</param>
-        /// <param name="color">The color tint to apply to the rendered text.</param>
-        /// <param name="origin">The origin point for the text.</param>
-        /// <param name="layerDepth">The layer depth for the text.</param>
+        /// <inheritdoc/>
         public void DrawString(
             IFont font,
             string text,
@@ -377,6 +251,17 @@ namespace Fletch.Rendering.MonoGame.Drawing
                 scale: new XnaVector(scale.X, -scale.Y),
                 layerDepth: layerDepthNormalized
             );
+        }
+
+        private static SpriteSortMode ConvertFromFletchType(SpriteOrderMode sortMode)
+        {
+            return sortMode switch
+            {
+                SpriteOrderMode.SubmissionOrder => SpriteSortMode.Deferred,
+                SpriteOrderMode.FrontToBack => SpriteSortMode.FrontToBack,
+                SpriteOrderMode.BackToFront => SpriteSortMode.BackToFront,
+                _ => SpriteSortMode.Deferred,
+            };
         }
 
         private static BlendState ConvertFromFletchType(BlendMode blendMode)

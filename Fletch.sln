@@ -62,6 +62,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Images", "Images", "{B640BA
 		Docs\Images\NoBorderAndDropShadow600.png = Docs\Images\NoBorderAndDropShadow600.png
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Architecture", "Architecture", "{26DE3F39-8A72-4E58-B844-3E4461997372}"
+	ProjectSection(SolutionItems) = preProject
+		Docs\Architecture\Overview.md = Docs\Architecture\Overview.md
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -295,6 +300,7 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{B999EAF7-A433-4F98-913E-6CF0F0CBC598} = {DE4C4351-771E-44A5-BEE2-D57BB0069C0C}
 		{B640BAE5-83DE-4ECB-BDE6-0287215196A1} = {DE4C4351-771E-44A5-BEE2-D57BB0069C0C}
+		{26DE3F39-8A72-4E58-B844-3E4461997372} = {DE4C4351-771E-44A5-BEE2-D57BB0069C0C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {3AB41580-6B90-401E-9070-EA0B92D2699A}
