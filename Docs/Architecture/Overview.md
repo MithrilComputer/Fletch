@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Fletch is a modular, component based game engine with scene subsystem management, backend abstractions, and dependacy injection.
+Fletch is a modular, component based game engine with scene subsystem management, backend abstractions, and dependency injection.
 
 This is a lot to take in so here is the breakdown.
 
@@ -74,7 +74,7 @@ Hosting provides the application entry point, platform integration, service conf
 | `Fletch.Runtime` | Runtime execution, scene composition, and coordination between functional systems. |
 
 Applications are started through `FletchApplication.Run<TGame>()`. 
-The selected platform launcher configures the required servies and starts the platform host. The host then initializes the runtime and drives its various Update methods.
+The selected platform launcher configures the required services and starts the platform host. The host then initializes the runtime and drives its various Update methods.
 
 The runtime forwards these operations to the active scene, which in turn executes its registered subsystems.
 
@@ -85,9 +85,9 @@ It resides in the runtime rather then the rendering or physics project, allowing
 ## Scene and Component Architecture
 
 Scenes form the primary unit of game organization and scene level execution in Fletch. 
-A scene contains scene objects and owns a `SubSystemManager` responsible for managing its subsystems.
+A scene contains SceneObjects and owns a `SubSystemManager` responsible for managing its subsystems.
 
-There are two types of scene objects:
+There are two types of Scene Objects:
 
 - **GameObject:** Represents an object in world space and uses a `Transform`.
 - **UIObject:** Represents an object in screen space and uses a `RectTransform`.
@@ -108,7 +108,7 @@ flowchart TD
     M --> SS[Scene Subsystems]
 ```
 
-Fletch uses an object and component architecture rather than a entity component system ECS architecture (Oh sooo slow, said everyone on Reddit). 
+Fletch uses an object and component architecture rather than an entity component system ECS architecture (Oh sooo slow, said everyone on Reddit). 
 Components are directly attached to the GameObjects and SceneObjects. Subsystems process the components relevant to their responsibilities.
 
 ### Subsystem Management
@@ -128,7 +128,7 @@ Not all engine functionality is owned by a scene. Input, for example, is updated
 
 Fletch provides dependency injection to supply systems, components, and application services with their required dependencies.
 
-The default service configuration is assembled by the platform bootstraper. 
+The default service configuration is assembled by the platform bootstrapper. 
 This is where concrete backend implementation are associated with their abstractions and where runtime, factories, and shared services are registered.
 
 Subsystem and component factories use the service provider to construct the instances with the dependencies they require. 
