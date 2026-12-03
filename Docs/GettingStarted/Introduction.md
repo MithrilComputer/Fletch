@@ -21,10 +21,10 @@ Before getting started, it's helpful to understand a few fundamental concepts th
 - **SceneObjects**: Similar to Unity, every game object in Fletch is a SceneObject. SceneObjects can have Components attached to them to provide functionality.
 - **GameObjects**: GameObjects are a type of SceneObject that represent objects in the game world, specifically they represent world space objects.
 - **UIObjects**: UIObjects are a type of SceneObject that represent objects in the user interface, specifically they represent screen space objects.
-- **Componets**: Components are attached to SceneObjects, They provide functionality to the Object. Components can be added, removed, and configured at runtime.
+- **Components**: Components are attached to SceneObjects, They provide functionality to the Object. Components can be added, removed, and configured at runtime.
 - **Transformations**: Define the position, rotation, and scale of SceneObjects. Transformations are hierarchical, meaning that child objects inherit the transformations of their parent objects.
 
-These concepts are covered in greater detail in the fundamentals section of the documentation.
+These concepts will be covered in greater detail in the fundamentals section of the documentation.
 
 ## Design Goals
 Fletch is designed with the following goals in mind:
