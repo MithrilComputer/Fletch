@@ -35,7 +35,7 @@ Backends are concrete implementations of the functionality defined by the engine
 They are responsible for interacting with the engine's external libraries.
 
 For example, the physics systems talks to `IPhysicsBackend` rather then calling Box2D directly. 
-The Box2D implmentation has the job of translating the requested engine operations into Box2D operations.
+The Box2D implementation has the job of translating the requested engine operations into Box2D operations.
 
 The current backend implementations are:
 
@@ -47,7 +47,7 @@ The current backend implementations are:
 | Input | `Fletch.Input.MonoGame` |
 | Platform Hosting | `Fletch.Platform.MonoGame` |
 
-The backend implementation depends of the engine defined contracts, rather then the core system depending on a particular backend implementaion.
+The backend implementation depends of the engine defined contracts, rather then the core system depending on a particular backend implementation.
 
 ```mermaid
 flowchart TD
@@ -74,13 +74,13 @@ Hosting provides the application entry point, platform integration, service conf
 | `Fletch.Runtime` | Runtime execution, scene composition, and coordination between functional systems. |
 
 Applications are started through `FletchApplication.Run<TGame>()`. 
-The selected platform launcher configures the required servies and starts the platform host. The host then initalzies the runtime and drives its various Update methods.
+The selected platform launcher configures the required servies and starts the platform host. The host then initializes the runtime and drives its various Update methods.
 
 The runtime forwards these operations to the active scene, which in turn executes its registered subsystems.
 
 The runtime also contains functionality that spans multiple areas, such as the `PhysicsInterpolator` for example. 
 The `PhysicsInterpolator` uses the physics simulation poses to prepare interpolated rendering poses. 
-It resides in the runtime rather then the rendering or physics project, allowing for those functional projects to remain independant of one another.
+It resides in the runtime rather then the rendering or physics project, allowing for those functional projects to remain independent of one another.
 
 ## Scene and Component Architecture
 
@@ -113,7 +113,7 @@ Components are directly attached to the GameObjects and SceneObjects. Subsystems
 
 ### Subsystem Management
 When a scene is created through the scene factory, its default subsystems are created and attached to the scene. 
-Each subsystem can register callbacks for the changes to particualr component types.
+Each subsystem can register callbacks for the changes to particular component types.
 
 For example, the world rendering system registers for changes to sprite and world text rendering components. 
 When one of these components is added or removed, the scene notifies the rendering system, allowing it to maintain its own collection of relevant components without searching every object each frame.
@@ -128,13 +128,13 @@ Not all engine functionality is owned by a scene. Input, for example, is updated
 
 Fletch provides dependency injection to supply systems, components, and application services with their required dependencies.
 
-The default service configuration is assembled by the platform bootstrapper. 
-This is where concrete backend implementation are asscoiated with their abstactions and where runtime, factories, and shared servies are registered.
+The default service configuration is assembled by the platform bootstraper. 
+This is where concrete backend implementation are associated with their abstractions and where runtime, factories, and shared services are registered.
 
-Subsystem and component factories use the service provider to constuct the instances with the dependacies they require. 
-Game developers may also register their own services when starting a fletch application.
+Subsystem and component factories use the service provider to construct the instances with the dependencies they require. 
+Game developers may also register their own services when starting a Fletch application.
 
-This allows for a system to depend on a contact, such as `IPhysicsBackend` without being responsible for selecting or constructing its implemetation.
+This allows for a system to depend on a contact, such as `IPhysicsBackend` without being responsible for selecting or constructing its implementation.
 
 ## Asset and Resource Management
 
@@ -153,7 +153,7 @@ flowchart LR
     F --> T[ITexture]
 ```
 
-This allows for decoding to remain independant of the rendering backend. 
+This allows for decoding to remain independent of the rendering backend. 
 Resource factories are not allowed to cache the resources they create, this is a job strictly for the backends that are doing the loading.
 
 ## How It All Fits Together
@@ -179,7 +179,7 @@ flowchart TD
 ```
 
 
-The central idea behind this architecture is tha game objects describe what exists in a scene, 
+The central idea behind this architecture is that game objects describe what exists in a scene, 
 core systems define how engine functionality is managed, 
 backends perform implementation specific operations, and the runtime coordinates execution.
 
