@@ -83,7 +83,8 @@ namespace Fletch.Rendering.Abstractions.Backends
         /// <exception cref="InvalidOperationException">Thrown if a camera is already active.</exception>
         void BeginCamera(
             ICamera camera,
-            RectangleInt viewport,
+            RectangleInt viewport, 
+            SpriteOrderMode spriteOrder = SpriteOrderMode.FrontToBack,
             BlendMode blendMode = BlendMode.Alpha,
             SamplerMode samplerMode = SamplerMode.Linear);
 

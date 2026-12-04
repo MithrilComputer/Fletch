@@ -7,6 +7,7 @@ using Fletch.Platform.Abstractions.Paths;
 using Fletch.Rendering.Abstractions.Resources;
 using Fletch.Rendering.API;
 using Fletch.Rendering.Components;
+using Fletch.Core.Math.Geometry;
 using System;
 using System.IO;
 
@@ -55,6 +56,8 @@ namespace Fletch.Sandbox.Scripts
             postFlapTexture = render.TextureFactory.Load(Path.Combine(pathProvider.AssetFolderDirectory, "PlayerOne.png"));
 
             renderer.VisualResource.Texture = preFlapTexture;
+
+            renderer.SourceRectangle = new RectangleFloat(0, 0, 1f, 1f);
         }
 
         public override void Update(FrameTime deltaTime)

@@ -141,7 +141,7 @@ namespace Fletch.Rendering.MonoGame.Backend
         /// <param name="blendMode">Blend mode to use for sprite rendering.</param>
         /// <param name="samplerMode">Texture sampling mode.</param>
         /// <exception cref="InvalidOperationException">Thrown if a camera is already active.</exception>
-        public void BeginCamera(ICamera camera, RectangleInt virtualViewport, BlendMode blendMode = BlendMode.Alpha, SamplerMode samplerMode = SamplerMode.Linear)
+        public void BeginCamera(ICamera camera, RectangleInt virtualViewport, SpriteOrderMode spriteOrder = SpriteOrderMode.FrontToBack, BlendMode blendMode = BlendMode.Alpha, SamplerMode samplerMode = SamplerMode.Linear)
         {
             if (!isInitialized)
                 throw new InvalidOperationException("Backend Not Initialized Yet!");
@@ -160,7 +160,8 @@ namespace Fletch.Rendering.MonoGame.Backend
             graphicsDevice.Viewport = new XnaViewport(realViewport.X, realViewport.Y, realViewport.Width, realViewport.Height);
 
             spriteBatcher.Begin(
-                currentCamera.GetViewMatrix(),
+                currentCamera.GetViewMatrix(), 
+                spriteOrder,
                 blendMode,
                 samplerMode);
         }

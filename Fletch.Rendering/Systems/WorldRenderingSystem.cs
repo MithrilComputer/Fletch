@@ -14,6 +14,7 @@ using Fletch.Rendering.Abstractions.Cameras;
 using Fletch.Rendering.Abstractions.Managers;
 using Fletch.Rendering.Components;
 using Fletch.Rendering.Managers;
+using Fletch.Rendering.Model;
 
 namespace Fletch.Rendering.Systems
 {
@@ -91,6 +92,7 @@ namespace Fletch.Rendering.Systems
                     renderingBackend.BeginCamera(
                         backendCamera,
                         new RectangleInt(0, 0, EngineConfig.VirtualResolution.X, EngineConfig.VirtualResolution.Y),
+                        SpriteOrderMode.FrontToBack,
                         frontendCamera.BlendMode,
                         frontendCamera.SamplerMode
                     );
@@ -100,6 +102,7 @@ namespace Fletch.Rendering.Systems
                     renderingBackend.BeginCamera(
                         backendCamera,
                         frontendCamera.Viewport,
+                        SpriteOrderMode.FrontToBack,
                         frontendCamera.BlendMode,
                         frontendCamera.SamplerMode
                     );

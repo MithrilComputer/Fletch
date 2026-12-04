@@ -94,9 +94,19 @@ namespace Fletch.Rendering.MonoGame.Drawing
             if (texture is not Resources.MonoGameTexture mgTexture)
                 throw new InvalidOperationException("ITexture is not a MonoGame texture instance for this backend.");
 
+            if (texture.Height == 0 || texture.Width == 0)
+                return;
+
             Texture2D xnaTexture = mgTexture.Texture;
 
-            RectangleFloat rect = sourceRectangle ?? new RectangleFloat(0, 0, texture.Width, texture.Height);
+            RectangleFloat uvRect = sourceRectangle ?? new RectangleFloat(0, 0, 1f, 1f);
+
+            RectangleFloat rect = new RectangleFloat(
+                uvRect.Left * texture.Width,
+                uvRect.Top * texture.Height,
+                uvRect.Width * texture.Width,
+                uvRect.Height * texture.Height
+            );
 
             XnaRectangle xnaRectangle = ConvertFromFletchType(rect);
             XnaColor xnaColor = ConvertFromFletchType(color);
