@@ -8,6 +8,9 @@ using Fletch.Engine.Systems.Scenes;
 
 namespace Fletch.Engine.Hierarchy.Objects
 {
+    /// <summary>
+    /// Represents an entity in a scene, containing a <see cref="RectTransform"/> and a collection of components.
+    /// </summary>
     public sealed class UIObject : SceneObject<UIObject>
     {
         public RectTransform RectTransform { get; } = new RectTransform();

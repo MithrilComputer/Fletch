@@ -13,6 +13,10 @@ namespace Fletch.Rendering.Managers
     {
         private readonly TrackedSet<UIComponent> screenRenderers;
 
+        protected readonly List<UIComponent> renderOrder = new List<UIComponent>();
+
+        private bool isRenderQueueDirty = true;
+
         private bool isDisposed = false;
 
         public ScreenSpriteManager()
@@ -45,18 +49,9 @@ namespace Fletch.Rendering.Managers
         {
             ObjectDisposedException.ThrowIf(isDisposed, this);
 
-            List<UIComponent> renderQueue = new List<UIComponent>();
+            
 
-            foreach (UIComponent component in uiObject.Components)
-            {
-                if (component is ScreenSpriteRenderer or ScreenTextRenderer)
-                    renderQueue.Add(component);
-            }
-
-            foreach (UIObject child in uiObject.Children)
-            {
-                BuildRenderQueue(child);
-            }
+            //TODO Implement depth first search for sorting when the scene hierachy is dirty
 
         }
 
@@ -72,9 +67,16 @@ namespace Fletch.Rendering.Managers
             );
         }
 
-        private void RenderTexts(ISpriteBatcher batcher, RectangleFloat visibleArea)
+        private void RenderTexts(ISpriteBatcher batcher, RectangleFloat visibleArea, TextRenderer renderer)
         {
+            ObjectDisposedException.ThrowIf(isDisposed, this);
 
+            if (renderer.UIObject == null)
+                return;
+
+            batcher.Draw(
+
+            );
         }
 
         private static bool IsVisible(

@@ -34,7 +34,6 @@ namespace Fletch.Engine.Hierarchy.Objects
         protected virtual void OnDispose() { }
     }
 
-
     public abstract class SceneObject<T> : SceneObject where T : SceneObject<T>
     {
         protected readonly List<T> children = new();

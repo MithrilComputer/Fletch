@@ -9,7 +9,7 @@ using Fletch.Engine.Systems.Scenes;
 namespace Fletch.Engine.Hierarchy.Objects
 {
     /// <summary>
-    /// Represents an entity in a scene, containing a transform and a collection of components.
+    /// Represents an entity in a scene, containing a <see cref="Transform"/> and a collection of components.
     /// </summary>
     public sealed class GameObject : SceneObject<GameObject>
     {
