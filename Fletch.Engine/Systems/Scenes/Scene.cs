@@ -28,6 +28,8 @@ namespace Fletch.Engine.Systems.Scenes
 
         private readonly IFletchContextLogger<Scene> logger;
 
+        public event Action<SceneObject>? HierarchyChanged;
+
         internal Scene(IFletchContextLogger<Scene> logger, ISceneObjectFactory sceneObjectFactory, ISubSystemFactory subSystemFactory)
         {
             this.logger = logger;
@@ -75,6 +77,14 @@ namespace Fletch.Engine.Systems.Scenes
                 return;
 
             SystemManager.UpdateRenderables(frameTime);
+        }
+
+        internal void OnHierarchyChange(SceneObject sceneObject)
+        {
+            if (disposed)
+                return;
+
+            HierarchyChanged?.Invoke(sceneObject);
         }
 
         /// <summary>

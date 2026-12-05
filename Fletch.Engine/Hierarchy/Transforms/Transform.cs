@@ -6,7 +6,6 @@ namespace Fletch.Engine.Hierarchy.Transforms
     public class Transform
     {
         public Transform? Parent { get; private set; }
-        public List<Transform> Children { get; } = new();
 
         public Vector2 LocalPosition { get; set; } = Vector2.Zero;
         public Vector2 LocalScale { get; set; } = Vector2.One;
@@ -24,42 +23,14 @@ namespace Fletch.Engine.Hierarchy.Transforms
         public Matrix3x2 WorldMatrix =>
             Parent == null ? LocalMatrix : LocalMatrix * Parent.WorldMatrix;
 
-        public Transform(float angleDegrees = 0f, Transform? parent = null)
+        internal Transform(float angleDegrees = 0f)
         {
             LocalRotation = new Rotation(angleDegrees);
-            SetParent(parent);
         }
 
-        public Transform(Vector2 position, Vector2 scale, float angleDegrees = 0f, Transform? parent = null)
+        internal void SetParent(Transform? parent)
         {
-            LocalPosition = position;
-            LocalScale = scale;
-            LocalRotation = new Rotation(angleDegrees);
-            SetParent(parent);
-        }
-
-        public void SetParent(Transform? newParent)
-        {
-            if (Parent == newParent)
-                return;
-
-            if (newParent == this)
-                throw new InvalidOperationException("A Transform cannot be parented to itself.");
-
-            for (Transform? transform = newParent; transform != null; transform = transform.Parent)
-            {
-                if (transform == this)
-                    throw new InvalidOperationException("Cannot parent a Transform to its own descendant.");
-            }
-
-            Parent?.Children.Remove(this);
-            Parent = newParent;
-            Parent?.Children.Add(this);
-        }
-
-        public void SetLocalRotation(float angleDegrees)
-        {
-            LocalRotation = new Rotation(angleDegrees);
+            Parent = parent;
         }
     }
 }

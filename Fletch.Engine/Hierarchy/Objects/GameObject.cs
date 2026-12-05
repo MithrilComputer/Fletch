@@ -11,7 +11,7 @@ namespace Fletch.Engine.Hierarchy.Objects
     /// <summary>
     /// Represents an entity in a scene, containing a transform and a collection of components.
     /// </summary>
-    public sealed class GameObject : SceneObject
+    public sealed class GameObject : SceneObject<GameObject>
     {
         /// <summary>
         /// Gets the GameObject's transform.
@@ -37,6 +37,11 @@ namespace Fletch.Engine.Hierarchy.Objects
             this.hostScene = hostScene;
 
             Transform = new Transform();
+        }
+
+        protected override void OnParentChanged()
+        {
+            Transform.SetParent(Parent?.Transform);
         }
 
         /// <summary>

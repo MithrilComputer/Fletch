@@ -9,33 +9,25 @@ namespace Fletch.Rendering.Abstractions.Drawing
     internal interface ISpriteBatcher
     {
         /// <summary>
-        /// If a sprite batch is currently open between a <see cref="Begin"/> and <see cref="End"/> call.
+        /// If a sprite batch is currently open between a <see cref="BeginBatch"/> and <see cref="EndBatch"/> call.
         /// </summary>
         bool IsBatchOpen { get; }
 
         /// <summary>
         /// Begins a new sprite batch.
         /// </summary>
-        /// <param name="transformMatrix">
-        /// The transform applied to all sprites in this batch.
-        /// </param>
-        /// <param name="sortMode">
-        /// The sprite sorting mode used to render.
-        /// </param>
-        /// <param name="blendMode">
-        /// The blending mode used when drawing sprites in this batch.
-        /// </param>
-        /// <param name="samplerMode">
-        /// The texture sampling mode used when scaling textures.
-        /// </param>
+        /// <param name="transformMatrix">The transform applied to all sprites in this batch.</param>
+        /// <param name="sortMode">The sprite sorting mode used to render.</param>
+        /// <param name="blendMode">The blending mode used when drawing sprites in this batch.</param>
+        /// <param name="samplerMode">The texture sampling mode used when scaling textures.</param>
         /// <exception cref="InvalidOperationException">
-        /// Thrown if a batch is already open. Call <see cref="End"/> before calling <see cref="Begin"/> again.
-        /// </exception>
-        /// <remarks>
-        /// A batch must be opened with <see cref="Begin"/> before any <see cref="Draw"/> calls can be made.
-        /// Rendering state set here remains active until <see cref="End"/> is called.
+        /// Thrown if a batch is already open. Call <see cref="EndBatch"/> before calling <see cref="BeginBatch"/> again.</exception>
+        /// <remarks> 
+        /// A batch must be opened with <see cref="BeginBatch"/> before any <see cref="Draw"/> calls can be made.
+        /// Rendering state set here remains active until <see cref="EndBatch"/> is called.
         /// </remarks>
-        void Begin(Matrix3x2 transformMatrix,
+        void BeginBatch(
+            Matrix3x2 transformMatrix,
             SpriteOrderMode sortMode = SpriteOrderMode.FrontToBack,
             BlendMode blendMode = BlendMode.Alpha,
             SamplerMode samplerMode = SamplerMode.Linear);
@@ -43,7 +35,7 @@ namespace Fletch.Rendering.Abstractions.Drawing
         /// <summary>
         /// Ends the currently active sprite batch.
         /// </summary>
-        void End();
+        void EndBatch();
 
         #pragma warning disable S107 // Methods has many parameters by design
 
@@ -52,7 +44,7 @@ namespace Fletch.Rendering.Abstractions.Drawing
         /// </summary>
         /// <param name="texture">The texture to draw.</param>
         /// <param name="position"> The position of the sprite in the active coordinate space.</param>
-        /// <param name="sourceRectangle">The portion of the texture to draw, or null for full texture.</param>
+        /// <param name="sourceRectangle">The portion of the texture to draw in UV cordonates, or null for full texture.</param>
         /// <param name="color">The color tint to apply.</param>
         /// <param name="rotation">Rotation of the sprite in radians.</param>
         /// <param name="origin">Rotation/scaling origin in texture pixel coordinates.</param>
@@ -90,7 +82,7 @@ namespace Fletch.Rendering.Abstractions.Drawing
         /// </summary>
         /// <param name="texture">The texture containing the region to draw.</param>
         /// <param name="position">The position of the sprite in the active coordinate space.</param>
-        /// <param name="sourceRectangle">The region of the texture to draw.</param>
+        /// <param name="sourceRectangle">The portion of the texture to draw in UV cordonates, or null for full texture.</param>
         /// <param name="color">The color tint to apply.</param>
         /// <param name="layerDepth">Optional depth sorting value within the batch.</param>
         /// <param name="spriteEffect">Optional flip effect.</param>
@@ -106,12 +98,8 @@ namespace Fletch.Rendering.Abstractions.Drawing
         /// Draws a specified region of a texture scaled to a destination rectangle.
         /// </summary>
         /// <param name="texture">The texture to draw from.</param>
-        /// <param name="destinationRectangle">
-        /// The rectangle that the source region will be scaled into.
-        /// </param>
-        /// <param name="sourceRectangle">
-        /// The region of the texture to draw.
-        /// </param>
+        /// <param name="destinationRectangle"> The rectangle that the source region will be scaled into. </param>
+        /// <param name="sourceRectangle">The portion of the texture to draw in UV cordonates, or null for full texture.</param>
         /// <param name="color">The color tint to apply.</param>
         /// <param name="layerDepth">Optional depth sorting value within the batch.</param>
         /// <param name="spriteEffect">Optional flip effect.</param>
@@ -127,19 +115,11 @@ namespace Fletch.Rendering.Abstractions.Drawing
         /// Draws a texture so that it is stretched to exactly fill the specified destination rectangle.
         /// </summary>
         /// <param name="texture">The texture to draw.</param>
-        /// <param name="destinationRectangle">
-        /// The rectangle in world or screen space that the texture will be stretched to fill.
-        /// </param>
+        /// <param name="destinationRectangle">The rectangle in world or screen space that the texture will be stretched to fill.</param>
         /// <param name="color">The color tint to apply.</param>
-        /// <param name="sourceRectangle">
-        /// Optional region of the texture to draw. If null, the entire texture is used.
-        /// </param>
-        /// <param name="layerDepth">
-        /// Depth sorting value within the current sprite batch.
-        /// </param>
-        /// <param name="spriteEffect">
-        /// Optional sprite flip effect applied during drawing.
-        /// </param>
+        /// <param name="sourceRectangle">The portion of the texture to draw in UV cordonates, or null for full texture.</param>
+        /// <param name="layerDepth">Depth sorting value within the current sprite batch.</param>
+        /// <param name="spriteEffect">Optional sprite flip effect applied during drawing.</param>
         void DrawToRect(
             ITexture texture,
             RectangleFloat destinationRectangle,

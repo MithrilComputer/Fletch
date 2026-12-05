@@ -29,7 +29,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
         }
 
         /// <inheritdoc/>
-        public void Begin(
+        public void BeginBatch(
             Matrix3x2 transformMatrix,
             SpriteOrderMode sortMode = SpriteOrderMode.FrontToBack,
             BlendMode blendMode = BlendMode.Alpha,
@@ -64,7 +64,7 @@ namespace Fletch.Rendering.MonoGame.Drawing
         }
 
         /// <inheritdoc/>
-        public void End()
+        public void EndBatch()
         {
             if (!IsBatchOpen)
                 throw new InvalidOperationException("End called while no batch is open. Call Begin() first.");

@@ -2,6 +2,7 @@
 using Fletch.Engine.Model;
 using Fletch.Rendering.Abstractions.Drawing;
 using Fletch.Rendering.Components;
+using System.Drawing;
 using System.Numerics;
 
 namespace Fletch.Rendering.Managers
@@ -85,17 +86,15 @@ namespace Fletch.Rendering.Managers
                     sprite.SourceRectangle?.Height ?? sprite.VisualResource.Texture.Height
                 );
 
+                Vector2 drawScale = scale / spritePPU;
+
                 if (!IsVisible(
                     visibleArea,
-                    size,
-                    spritePPU,
                     position,
-                    scale,
+                    size * drawScale,
                     sprite.Origin,
                     rotation))
                     continue;
-
-                Vector2 drawScale = scale / spritePPU;
 
                 float worldUnitsPerPixelForThisSprite = 1.0f / spritePPU;
 
@@ -141,17 +140,13 @@ namespace Fletch.Rendering.Managers
                     textRenderer.GameObject.Transform.WorldScale *
                     textRenderer.ScaleOffset;
 
-                float fontScale =
-                    textRenderer.FontSize / textRenderer.Font.NominalSize;
-
-                Vector2 drawScale = worldScale * fontScale;
+                Vector2 drawScale =
+                    worldScale * (textRenderer.FontSize / textRenderer.Font.NominalSize);
 
                 if (!IsVisible(
                     visibleArea,
-                    textRenderer.LocalSize,
-                    1f,
                     drawPosition,
-                    worldScale,
+                    textRenderer.LocalSize * worldScale,
                     textRenderer.Origin,
                     drawRotation))
                     continue;
@@ -169,58 +164,14 @@ namespace Fletch.Rendering.Managers
             }
         }
 
-
         private static bool IsVisible(
             RectangleFloat visibleArea,
-            Vector2 pixelSize,
-            float pixelsPerWorldUnit,
             Vector2 position,
-            Vector2 scale,
+            Vector2 size,
             Vector2 origin,
             float rotation)
         {
-            return visibleArea.Intersects(GetWorldBounds(
-                pixelSize,
-                pixelsPerWorldUnit,
-                position,
-                scale,
-                origin,
-                rotation
-            ));
-        }
-
-        internal static RectangleFloat GetWorldBounds(
-            Vector2 pixelSize,
-            float pixelsPerWorldUnit,
-            Vector2 position,
-            Vector2 scale,
-            Vector2 origin,
-            float rotation)
-        {
-            Vector2 size = pixelSize / pixelsPerWorldUnit * scale;
-
-            Vector2 centerOffset = size * (new Vector2(0.5f) - origin);
-            Vector2 halfSize = Vector2.Abs(size) * 0.5f;
-
-            float cos = MathF.Cos(rotation);
-            float sin = MathF.Sin(rotation);
-
-            Vector2 center = position + new Vector2(
-                centerOffset.X * cos - centerOffset.Y * sin,
-                centerOffset.X * sin + centerOffset.Y * cos
-            );
-
-            Vector2 extents = new Vector2(
-                halfSize.X * MathF.Abs(cos) + halfSize.Y * MathF.Abs(sin),
-                halfSize.X * MathF.Abs(sin) + halfSize.Y * MathF.Abs(cos)
-            );
-
-            return new RectangleFloat(
-                center.X - extents.X,
-                center.Y - extents.Y,
-                extents.X * 2f,
-                extents.Y * 2f
-            );
+            return visibleArea.Intersects(Rectangles.CalculateAABB(position, size, origin, rotation));
         }
 
         public void Dispose()

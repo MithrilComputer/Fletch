@@ -159,7 +159,7 @@ namespace Fletch.Rendering.MonoGame.Backend
 
             graphicsDevice.Viewport = new XnaViewport(realViewport.X, realViewport.Y, realViewport.Width, realViewport.Height);
 
-            spriteBatcher.Begin(
+            spriteBatcher.BeginBatch(
                 currentCamera.GetViewMatrix(), 
                 spriteOrder,
                 blendMode,
@@ -178,7 +178,7 @@ namespace Fletch.Rendering.MonoGame.Backend
             if (currentCamera == null)
                 throw new InvalidOperationException("No active camera.");
 
-            spriteBatcher.End();
+            spriteBatcher.EndBatch();
 
             currentCamera = null;
         }

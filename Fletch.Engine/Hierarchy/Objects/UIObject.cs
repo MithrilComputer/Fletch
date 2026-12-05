@@ -8,7 +8,7 @@ using Fletch.Engine.Systems.Scenes;
 
 namespace Fletch.Engine.Hierarchy.Objects
 {
-    public sealed class UIObject : SceneObject
+    public sealed class UIObject : SceneObject<UIObject>
     {
         public RectTransform RectTransform { get; } = new RectTransform();
 
@@ -30,9 +30,12 @@ namespace Fletch.Engine.Hierarchy.Objects
 
             this.hostScene = hostScene;
 
-
-
             RectTransform = new RectTransform();
+        }
+
+        protected override void OnParentChanged()
+        {
+            RectTransform.SetParent(Parent?.RectTransform);
         }
 
         /// <summary>
