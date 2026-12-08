@@ -49,31 +49,30 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         }
 
         [Theory]
-        [InlineData(20f, 30f, 30f, 40f, true)]
-        [InlineData(15f, 25f, 10f, 10f, true)]
-        [InlineData(0f, 0f, 100f, 100f, true)]
-        [InlineData(10f, 20f, 30f, 40f, true)]
-        [InlineData(0f, 30f, 10f, 10f, true)]
-        [InlineData(40f, 30f, 10f, 10f, true)]
-        [InlineData(20f, 10f, 10f, 10f, true)]
-        [InlineData(20f, 60f, 10f, 10f, true)]
-        [InlineData(40f, 60f, 10f, 10f, true)]
-        [InlineData(-1f, 30f, 10f, 10f, false)]
-        [InlineData(41f, 30f, 10f, 10f, false)]
-        [InlineData(20f, 9f, 10f, 10f, false)]
-        [InlineData(20f, 61f, 10f, 10f, false)]
-        [InlineData(39.5f, 30f, 10f, 10f, true)]
-        [InlineData(40.5f, 30f, 10f, 10f, false)]
+        [InlineData(20f, 30f, 30f, 40f, true, true)]
+        [InlineData(15f, 25f, 10f, 10f, true, true)]
+        [InlineData(0f, 0f, 100f, 100f, true, true)]
+        [InlineData(10f, 20f, 30f, 40f, true, true)]
+        [InlineData(0f, 30f, 10f, 10f, true, true)]
+        [InlineData(40f, 30f, 10f, 10f, true, true)]
+        [InlineData(20f, 10f, 10f, 10f, true, true)]
+        [InlineData(20f, 60f, 10f, 10f, true, true)]
+        [InlineData(40f, 60f, 10f, 10f, true, true)]
+        [InlineData(-1f, 30f, 10f, 10f, false, false)]
+        [InlineData(41f, 30f, 10f, 10f, false, false)]
+        [InlineData(20f, 9f, 10f, 10f, false, false)]
+        [InlineData(20f, 61f, 10f, 10f, false, false)]
+        [InlineData(39.5f, 30f, 10f, 10f, true, true)]
+        [InlineData(40.5f, 30f, 10f, 10f, false, true)]
         public void Intersects_ReturnsCorrectResult(
-            float x, float y, float width, float height,
-            bool expected)
+            float x, float y, float width, float height, bool expectedFloat, bool expectedInt)
         {
             RectangleInt rect = new RectangleInt(10, 20, 30, 40);
             RectangleFloat other = new RectangleFloat(x, y, width, height);
             RectangleInt otherInt = new RectangleInt((int)x, (int)y, (int)width, (int)height);
 
-            Assert.Equal(expected, rect.Intersects(other));
-            Assert.Equal(expected, rect.Intersects(otherInt));
+            Assert.Equal(expectedFloat, rect.Intersects(other));
+            Assert.Equal(expectedInt, rect.Intersects(otherInt));
         }
 
         [Theory]
