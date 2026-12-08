@@ -12,8 +12,8 @@
 ![2D](https://img.shields.io/badge/Engine-2D-0078D7?style=for-the-badge)
 ![License](https://img.shields.io/github/license/MithrilComputer/Fletch?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Active_Development-orange?style=for-the-badge)
-![Last Commit](https://img.shields.io/github/last-commit/MithrilComputer/Fletch?style=for-the-badge)
-![Development Time](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwaka.mithrildesign.net%2Fapi%2Fcompat%2Fshields%2Fv1%2FDrew%2Finterval%3Aany%2Fproject%3AFletch&query=%24.message&label=Development%20Time&color=2F855A&style=for-the-badge)
+![Last Commit](https://img.shields.io/github/last-commit/MithrilComputer/Fletch?style=for-the-badge&cacheSeconds=3600)
+![Development Time](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwaka.mithrildesign.net%2Fapi%2Fcompat%2Fshields%2Fv1%2FDrew%2Finterval%3Aany%2Fproject%3AFletch&query=%24.message&label=Development%20Time&color=2F855A&style=for-the-badge&cacheSeconds=3600)
 
 Fletch is a lightweight, purely 2D game engine written in C#.
 The main goal of Fletch is to provide a very simple and understandable engine for beginners, and flexible enough for advanced developers.
