@@ -1,6 +1,6 @@
-﻿namespace Fletch.Engine.Model
+﻿namespace Fletch.Core.Collections
 {
-    internal sealed class TrackedSet<T> where T : class
+    public sealed class TrackedSet<T> where T : class
     {
         private readonly List<T> items = new List<T>();
         private readonly HashSet<T> set = new HashSet<T>();
@@ -10,7 +10,7 @@
         /// <summary>
         /// The current items in the tracked set. Do not modify this list directly; use MarkToAdd and MarkToRemove instead.
         /// </summary>
-        public List<T> Items => items;
+        public IReadOnlyList<T> Items => items;
 
         /// <summary>
         /// The Items that will be removed on refresh.
@@ -29,6 +29,8 @@
         {
             if (item == null) return;
             if (!set.Add(item)) return;
+            if (pendingRemoves.Remove(item)) return;
+
             pendingAdds.Add(item);
         }
 
@@ -39,6 +41,8 @@
         {
             if (item == null) return;
             if (!set.Remove(item)) return;
+            if (pendingAdds.Remove(item)) return;
+
             pendingRemoves.Add(item);
         }
 
@@ -67,16 +71,29 @@
             items.Sort(comparison);
         }
 
-        public void RemoveFromSet(T item)
+        /// <summary>
+        /// Removes somthing from the set imediately. Dont use unless you know what your doing.
+        /// </summary>
+        public void RemoveImmediate(T item)
         {
-            if (items.Remove(item))
-                return;
+            items.Remove(item);
+            set.Remove(item);
+            pendingAdds.Remove(item);
+            pendingRemoves.Remove(item);
+        }
 
-            if (pendingAdds.Remove(item))
-                return;
+        /// <summary>
+        /// Adds somthing to the set imediately. Dont use unless you know what your doing.
+        /// </summary>
+        public void AddImediate(T item)
+        {
+            if(items.Contains(item))
+                items.Add(item);
 
-            if (pendingRemoves.Remove(item))
-                return;
+            set.Add(item);
+
+            pendingAdds.Remove(item);
+            pendingRemoves.Remove(item);
         }
 
         // Clears the collections

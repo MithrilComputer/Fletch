@@ -5,7 +5,7 @@ using Fletch.Audio.Model;
 using Fletch.Audio.Model.Flags;
 using Fletch.Audio.Model.SoundPlayerCommands;
 using Fletch.Audio.Model.SoundPlayerCommands.Source;
-using Fletch.Engine.Model;
+using Fletch.Core.Collections;
 using System.Numerics;
 
 namespace Fletch.Audio.Systems

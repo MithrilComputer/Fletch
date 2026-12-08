@@ -2,7 +2,7 @@
 using Fletch.Audio.Components;
 using Fletch.Audio.Model.Flags;
 using Fletch.Audio.Model.SoundListenerCommands;
-using Fletch.Engine.Model;
+using Fletch.Core.Collections;
 
 namespace Fletch.Audio.Systems
 {

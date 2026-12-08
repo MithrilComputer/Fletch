@@ -1,4 +1,4 @@
-﻿using Fletch.Engine.Model;
+﻿using Fletch.Core.Collections;
 using Fletch.Physics.Abstractions.Backends;
 using Fletch.Physics.Abstractions.CollisionShapes;
 using Fletch.Physics.Components;
@@ -132,7 +132,7 @@ namespace Fletch.Physics.Managers
 
         public void DestroyColliderImediate(Collider collider)
         {
-            colliders.RemoveFromSet(collider);
+            colliders.RemoveImmediate(collider);
             colliderRegistry.Remove(collider.ColliderHandle);
             physicsBackend.DestroyCollider(collider.ColliderHandle);
         }

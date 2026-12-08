@@ -1,4 +1,4 @@
-﻿using Fletch.Engine.Model;
+﻿using Fletch.Core.Collections;
 using Fletch.Physics.Abstractions.Backends;
 using Fletch.Physics.Abstractions.CollisionShapes;
 using Fletch.Physics.Components;
