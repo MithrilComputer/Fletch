@@ -26,6 +26,73 @@ namespace Fletch.Physics.Box2D.Natives
 
             objectStateManager = new Box2DObjectStateManager(colliderRegistry);
             collisionEventManager = new Box2DCollisionEventManager(colliderRegistry);
+
+            Warmup();
+        }
+
+        private void Warmup()
+        {
+            long warmupStart = Stopwatch.GetTimestamp();
+
+            B2WorldDef worldDef = B2Types.b2DefaultWorldDef();
+
+            worldDef.gravity = new B2Vec2(0f, -9.81f);
+            worldDef.enableSleep = false;
+            worldDef.maximumLinearSpeed = 5000f;
+
+            B2WorldId worldId = B2Worlds.b2CreateWorld(in worldDef);
+
+            try
+            {
+                B2BodyDef groundDef = B2Types.b2DefaultBodyDef();
+
+                groundDef.type = B2BodyType.b2_staticBody;
+                groundDef.position = new B2Vec2(0f, 0f);
+
+                B2BodyId groundId = B2Bodies.b2CreateBody(worldId, in groundDef);
+
+                B2ShapeDef groundShapeDef = B2Types.b2DefaultShapeDef();
+
+                B2Shapes.b2CreatePolygonShape(
+                    groundId,
+                    groundShapeDef,
+                    B2Geometries.b2MakeBox(5f, 0.5f));
+
+                B2BodyDef circleDef = B2Types.b2DefaultBodyDef();
+
+                circleDef.type = B2BodyType.b2_dynamicBody;
+                circleDef.position = new B2Vec2(0f, 0.85f);
+                circleDef.linearVelocity = new B2Vec2(0f, -1f);
+                circleDef.isBullet = false;
+
+                B2BodyId circleId = B2Bodies.b2CreateBody(worldId, in circleDef);
+
+                B2ShapeDef circleShapeDef = B2Types.b2DefaultShapeDef();
+
+                circleShapeDef.density = 1f;
+                circleShapeDef.enableContactEvents = true;
+
+                B2Circle circle = new B2Circle(
+                    new B2Vec2(0f, 0f), 0.5f);
+
+                B2Shapes.b2CreateCircleShape(
+                    circleId,
+                    circleShapeDef,
+                    circle);
+
+                for (int i = 0; i < 60; i++)
+                {
+                    B2Worlds.b2World_Step(worldId, 1f / 60f, EngineConfig.PhysicsSubStepCount);
+                }
+            }
+            finally
+            {
+                B2Worlds.b2DestroyWorld(worldId);
+            }
+
+            double totalElapsed = Stopwatch.GetElapsedTime(warmupStart).TotalMilliseconds;
+
+            Debug.WriteLine($"Box2D Warmup Completed: {totalElapsed:F3}ms");
         }
 
         public void Step(IWorldHandle worldHandle, float delta)

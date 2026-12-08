@@ -12,6 +12,7 @@ using Fletch.Physics.Managers;
 using Fletch.Physics.Maps;
 using Fletch.Physics.Model.Info.Collisions;
 using Fletch.Physics.Model.ResourceHandles;
+using System.Diagnostics;
 
 namespace Fletch.Physics.Systems
 {
@@ -29,7 +30,7 @@ namespace Fletch.Physics.Systems
 
         private readonly ColliderManager colliderManager;
 
-        private bool isDisposed = false;
+        private bool isDisposed = false; //TODO
 
         public PhysicsSystem(IPhysicsBackend backend)
         {
@@ -58,14 +59,14 @@ namespace Fletch.Physics.Systems
         public void FixedUpdate(FixedTimeStep deltaTime)
         {
             rigidBodyManager.UpdateComponents();
-
             colliderManager.UpdateColliders();
 
             rigidBodyManager.WriteRigidBodies();
 
             rigidBodyManager.ApplyPendingForces();
 
-            PhysicsBackend.StepWorld(worldHandle, deltaTime.Delta * EngineConfig.SimSpeed);
+            PhysicsBackend.StepWorld(
+                worldHandle, deltaTime.Delta * EngineConfig.SimSpeed);
 
             rigidBodyManager.ReadRigidBodies();
 
