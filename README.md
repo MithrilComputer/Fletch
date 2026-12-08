@@ -23,7 +23,7 @@ The development style at the current stage is very much like a code first Unity2
 The 2D part is the main focus of Fletch, by focusing purely on 2D, the engine can operate in a very simple and understandable way compared to unity's 3D to 2D workflow.
 This means no quaternions, weird raycasting, separate components for 3D and 2D, etc. This point was the main inspiration for the creation of Fletch as I found it very frustrating to work with Unity2D.
 
-### Inspiration
+## Inspiration
 In a way, Fletch is inspired by my younger self's goals. I used to make a lot of games with Scratch. 
 I loved how bare bones it was, having to learn how trigonometry worked for force calculations, for example. 
 I could learn at my own pace and see my progress in real time, but eventually, I wanted more tools to create things.
