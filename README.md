@@ -23,6 +23,21 @@ The development style at the current stage is very much like a code first Unity2
 The 2D part is the main focus of Fletch, by focusing purely on 2D, the engine can operate in a very simple and understandable way compared to unity's 3D to 2D workflow.
 This means no quaternions, weird raycasting, separate components for 3D and 2D, etc. This point was the main inspiration for the creation of Fletch as I found it very frustrating to work with Unity2D.
 
+### Inspiration
+In a way, Fletch is inspired by my younger self's goals. I used to make a lot of games with Scratch. 
+I loved how bare bones it was, having to learn how trigonometry worked for force calculations, for example. 
+I could learn at my own pace and see my progress in real time, but eventually, I wanted more tools to create things.
+
+That led me to learn Unity, which I found quite overwhelming for a long time. Unity has a massive number of features, many of which Id consider unnecessary for basic games, especially in 2D.
+
+Fletch is a compromise between these two experiences. My goal is to provide simplicity and control. You'll need to build your own game specific systems, but Fletch gives you the building blocks to do so
+
+I want people to be able to pick up Fletch, understand how it works, and get started quickly without sacrificing control over what they're building.
+
+In short, the philosophy behind Fletch is simplicity over ease of use.
+
+Also yes, I will be making a GUI for it, later. I know code first things can be scary.
+
 ## Features
 - Component based Scene Object architecture
 - Scene management
@@ -43,7 +58,7 @@ This means no quaternions, weird raycasting, separate components for 3D and 2D, 
 - **Performance**: This is is a lighter goal but one that will be followed to the best of my ability. The engine should be as fast as possible, but not at the cost of simplicity or flexibility for the development experince.
 
 ## Current Primary Backends
-- Rendering: MonoGame (Plans to swap to the Brutal Framework)
+- Rendering: MonoGame (Plans to swap to SDL3)
 - Platform: MonoGame 
 - Physics: Box2D
 - Audio: OpenAL, OpenAL Soft, and OpenAL Soft's EFX extension
