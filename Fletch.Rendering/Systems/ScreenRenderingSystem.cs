@@ -71,7 +71,7 @@ namespace Fletch.Rendering.Systems
             if (!screenSurface.IsValid)
                 return;
 
-            for (int i = 0; i < cameraManager.Cameras.Count; i++)
+            for (int i = 0; i < cameraManager.Cameras.Length; i++)
             {
                 Camera2D frontendCamera = cameraManager.Cameras[i];
 

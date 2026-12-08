@@ -1,4 +1,6 @@
-﻿namespace Fletch.Core.Collections
+﻿using System.Runtime.InteropServices;
+
+namespace Fletch.Core.Collections
 {
     public sealed class TrackedSet<T> where T : class
     {
@@ -10,7 +12,7 @@
         /// <summary>
         /// The current items in the tracked set. Do not modify this list directly; use MarkToAdd and MarkToRemove instead.
         /// </summary>
-        public ReadOnlyList<T> Items => new ReadOnlyList<T>(items);
+        public ReadOnlySpan<T> Items => CollectionsMarshal.AsSpan(items);
 
         /// <summary>
         /// The Items that will be removed on refresh.

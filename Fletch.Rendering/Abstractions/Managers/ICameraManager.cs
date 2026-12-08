@@ -5,7 +5,7 @@ namespace Fletch.Rendering.Abstractions.Managers
 {
     internal interface ICameraManager
     {
-        IReadOnlyList<Camera2D> Cameras { get; }
+        ReadOnlySpan<Camera2D> Cameras { get; }
 
         void QueueCreate(Camera2D cameraComponent);
 

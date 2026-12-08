@@ -12,13 +12,13 @@ namespace Fletch.UnitTests.Core.Collections
 
             stringSet.MarkToAdd(item);
 
-            Assert.Empty(stringSet.Items);
+            Assert.Empty(stringSet.Items.ToArray());
             Assert.Contains(item, stringSet.PendingAdds);
 
             stringSet.Refresh();
 
             Assert.Empty(stringSet.PendingAdds);
-            Assert.Contains(item, stringSet.Items);
+            Assert.Contains(item, stringSet.Items.ToArray());
         }
 
         [Fact]
@@ -32,12 +32,12 @@ namespace Fletch.UnitTests.Core.Collections
 
             stringSet.MarkToRemove(item);
 
-            Assert.Contains(item, stringSet.Items);
+            Assert.Contains(item, stringSet.Items.ToArray());
             Assert.Contains(item, stringSet.PendingRemoves);
 
             stringSet.Refresh();
 
-            Assert.Empty(stringSet.Items);
+            Assert.Empty(stringSet.Items.ToArray());
             Assert.Empty(stringSet.PendingRemoves);
         }
 
@@ -54,12 +54,12 @@ namespace Fletch.UnitTests.Core.Collections
 
             stringSet.Refresh();
 
-            Assert.Single(stringSet.Items);
+            Assert.Single(stringSet.Items.ToArray());
 
             stringSet.MarkToAdd(item);
             stringSet.Refresh();
 
-            Assert.Single(stringSet.Items);
+            Assert.Single(stringSet.Items.ToArray());
         }
 
         [Fact]
@@ -76,7 +76,7 @@ namespace Fletch.UnitTests.Core.Collections
 
             stringSet.Refresh();
 
-            Assert.Empty(stringSet.Items);
+            Assert.Empty(stringSet.Items.ToArray());
         }
 
         [Fact]
@@ -96,8 +96,8 @@ namespace Fletch.UnitTests.Core.Collections
 
             stringSet.Refresh();
 
-            Assert.Single(stringSet.Items);
-            Assert.Contains(item, stringSet.Items);
+            Assert.Single(stringSet.Items.ToArray());
+            Assert.Contains(item, stringSet.Items.ToArray());
         }
 
         [Fact]
@@ -111,7 +111,7 @@ namespace Fletch.UnitTests.Core.Collections
 
             stringSet.RemoveImmediate(item);
 
-            Assert.Empty(stringSet.Items);
+            Assert.Empty(stringSet.Items.ToArray());
             Assert.Empty(stringSet.PendingAdds);
             Assert.Empty(stringSet.PendingRemoves);
 
@@ -119,7 +119,7 @@ namespace Fletch.UnitTests.Core.Collections
             stringSet.RemoveImmediate(item);
             stringSet.Refresh();
 
-            Assert.Empty(stringSet.Items);
+            Assert.Empty(stringSet.Items.ToArray());
         }
 
         [Fact]
@@ -138,8 +138,8 @@ namespace Fletch.UnitTests.Core.Collections
 
             stringSet.Refresh();
 
-            Assert.Single(stringSet.Items);
-            Assert.Contains(item, stringSet.Items);
+            Assert.Single(stringSet.Items.ToArray());
+            Assert.Contains(item, stringSet.Items.ToArray());
         }
 
         [Fact]
@@ -159,7 +159,7 @@ namespace Fletch.UnitTests.Core.Collections
 
             stringSet.Clear();
 
-            Assert.Empty(stringSet.Items);
+            Assert.Empty(stringSet.Items.ToArray());
             Assert.Empty(stringSet.PendingAdds);
             Assert.Empty(stringSet.PendingRemoves);
 
@@ -168,7 +168,7 @@ namespace Fletch.UnitTests.Core.Collections
             stringSet.MarkToAdd(item3);
             stringSet.Refresh();
 
-            Assert.Equal(3, stringSet.Items.Count);
+            Assert.Equal(3, stringSet.Items.Length);
         }
 
         [Fact]
@@ -189,8 +189,8 @@ namespace Fletch.UnitTests.Core.Collections
             Assert.Empty(stringSet.PendingAdds);
             Assert.Empty(stringSet.PendingRemoves);
 
-            Assert.DoesNotContain(item1, stringSet.Items);
-            Assert.Contains(item2, stringSet.Items);
+            Assert.DoesNotContain(item1, stringSet.Items.ToArray());
+            Assert.Contains(item2, stringSet.Items.ToArray());
         }
 
         [Fact]
@@ -205,8 +205,8 @@ namespace Fletch.UnitTests.Core.Collections
             stringSet.Refresh();
             stringSet.Refresh();
 
-            Assert.Single(stringSet.Items);
-            Assert.Contains(item, stringSet.Items);
+            Assert.Single(stringSet.Items.ToArray());
+            Assert.Contains(item, stringSet.Items.ToArray());
 
             stringSet.MarkToRemove(item);
 
@@ -214,7 +214,7 @@ namespace Fletch.UnitTests.Core.Collections
             stringSet.Refresh();
             stringSet.Refresh();
 
-            Assert.Empty(stringSet.Items);
+            Assert.Empty(stringSet.Items.ToArray());
         }
 
         [Fact]
@@ -254,7 +254,7 @@ namespace Fletch.UnitTests.Core.Collections
 
             stringSet.Refresh();
 
-            Assert.Empty(stringSet.Items);
+            Assert.Empty(stringSet.Items.ToArray());
         }
     }
 }

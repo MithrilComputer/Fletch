@@ -293,6 +293,14 @@ namespace Fletch.Audio.Systems
             }
         }
 
+        private void ClearAudioSourceManagers(ReadOnlySpan<AudioSource> audioSources)
+        {
+            foreach (AudioSource audioSource in audioSources)
+            {
+                audioSource.AssignAudioManager(null);
+            }
+        }
+
         public void Dispose()
         {
             if (disposed)

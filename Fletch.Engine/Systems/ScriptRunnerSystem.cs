@@ -35,7 +35,7 @@ namespace Fletch.Engine.Systems
         {
             scripts.Refresh();
 
-            for (int i = 0; i < scripts.Items.Count; i++)
+            for (int i = 0; i < scripts.Items.Length; i++)
             {
                 Script script = scripts.Items[i];
                 if (script.IsEnabled && script.HasStarted)
@@ -50,7 +50,7 @@ namespace Fletch.Engine.Systems
 
             RunStartQueue();
 
-            for (int i = 0; i < scripts.Items.Count; i++)
+            for (int i = 0; i < scripts.Items.Length; i++)
             {
                 Script script = scripts.Items[i];
 

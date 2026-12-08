@@ -8,7 +8,7 @@ namespace Fletch.Rendering.Managers
 {
     internal sealed class CameraManager : ICameraManager, IDisposable
     {
-        public IReadOnlyList<Camera2D> Cameras => frontendCameras.Items;
+        public ReadOnlySpan<Camera2D> Cameras => frontendCameras.Items;
 
         private readonly TrackedSet<Camera2D> frontendCameras = new TrackedSet<Camera2D>();
 
