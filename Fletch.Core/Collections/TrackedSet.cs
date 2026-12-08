@@ -10,7 +10,7 @@
         /// <summary>
         /// The current items in the tracked set. Do not modify this list directly; use MarkToAdd and MarkToRemove instead.
         /// </summary>
-        public IReadOnlyList<T> Items => items;
+        public ReadOnlyList<T> Items => new ReadOnlyList<T>(items);
 
         /// <summary>
         /// The Items that will be removed on refresh.
