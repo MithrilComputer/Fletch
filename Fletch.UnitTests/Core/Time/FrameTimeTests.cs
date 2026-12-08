@@ -15,7 +15,7 @@ namespace Fletch.UnitTests.Core.Time
             float delta, double totalSeconds)
         {
             TimeSpan total = TimeSpan.FromSeconds(totalSeconds);
-            FrameTime frameTime = new(delta, total);
+            FrameTime frameTime = new FrameTime(delta, total);
 
             Assert.Equal(delta, frameTime.Delta);
             Assert.Equal(total, frameTime.Total);
@@ -33,7 +33,7 @@ namespace Fletch.UnitTests.Core.Time
             float delta, double totalSeconds, float alpha)
         {
             TimeSpan total = TimeSpan.FromSeconds(totalSeconds);
-            FrameTime frameTime = new(delta, total, alpha);
+            FrameTime frameTime = new FrameTime(delta, total, alpha);
 
             Assert.Equal(delta, frameTime.Delta);
             Assert.Equal(total, frameTime.Total);
@@ -43,7 +43,7 @@ namespace Fletch.UnitTests.Core.Time
         [Fact]
         public void DefaultConstructor_InitializesToZero()
         {
-            FrameTime frameTime = new();
+            FrameTime frameTime = new FrameTime();
 
             Assert.Equal(0f, frameTime.Delta);
             Assert.Equal(TimeSpan.Zero, frameTime.Total);
@@ -55,8 +55,8 @@ namespace Fletch.UnitTests.Core.Time
         {
             TimeSpan total = TimeSpan.FromTicks(123456789);
 
-            FrameTime frameTime = new(0.02f, total);
-            FrameTime interpolatedFrameTime = new(0.02f, total, 0.5f);
+            FrameTime frameTime = new FrameTime(0.02f, total);
+            FrameTime interpolatedFrameTime = new FrameTime(0.02f, total, 0.5f);
 
             Assert.Equal(123456789L, frameTime.Total.Ticks);
             Assert.Equal(123456789L, interpolatedFrameTime.Total.Ticks);

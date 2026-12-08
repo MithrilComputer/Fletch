@@ -30,6 +30,12 @@
               other.Top > Bottom ||
               other.Bottom < Top);
 
+        public bool Intersects(RectangleInt other) =>
+            !(other.Left > Right ||
+              other.Right < Left ||
+              other.Top > Bottom ||
+              other.Bottom < Top);
+
         public bool Equals(RectangleInt other)
         {
             return X == other.X &&

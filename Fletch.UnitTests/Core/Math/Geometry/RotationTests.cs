@@ -18,7 +18,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         [Fact]
         public void DefaultConstructor_InitializesToZero()
         {
-            Rotation rotation = new();
+            Rotation rotation = new Rotation();
 
             Assert.Equal(0f, rotation.Degrees);
             Assert.Equal(0f, rotation.Radians);
@@ -38,7 +38,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         public void Constructor_AssignsCorrectRotation(
             float degrees, float expected)
         {
-            Rotation rotation = new(degrees);
+            Rotation rotation = new Rotation(degrees);
 
             Assert.Equal(expected, rotation.Degrees, 4);
             Assert.Equal(expected * MathF.PI / 180f, rotation.Radians, 4);
@@ -56,7 +56,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         public void SetDegrees_WrapsAndSynchronizesRotation(
             float degrees, float expected)
         {
-            Rotation rotation = new(30f);
+            Rotation rotation = new Rotation(30f);
 
             rotation.SetDegrees(degrees);
 
@@ -78,7 +78,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         public void SetRadians_WrapsAndSynchronizesRotation(
             float radians, float expected)
         {
-            Rotation rotation = new(30f);
+            Rotation rotation = new Rotation(30f);
 
             rotation.SetRadians(radians);
 
@@ -97,7 +97,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         public void RotateDegrees_ReturnsCorrectRotation(
             float initial, float amount, float expected)
         {
-            Rotation rotation = new(initial);
+            Rotation rotation = new Rotation(initial);
 
             rotation.RotateDegrees(amount);
 
@@ -116,7 +116,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         public void RotateRadian_ReturnsCorrectRotation(
             float initial, float amount, float expected)
         {
-            Rotation rotation = new(initial);
+            Rotation rotation = new Rotation(initial);
 
             rotation.RotateRadian(amount * MathF.PI / 180f);
 
@@ -141,7 +141,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
             float targetX, float targetY,
             float expected)
         {
-            Rotation rotation = new(30f);
+            Rotation rotation = new Rotation(30f);
 
             rotation.PointAt(
                 new Vector2(startX, startY),
@@ -165,7 +165,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         public void ToVector_ReturnsCorrectUnitVector(
             float degrees, float expectedX, float expectedY)
         {
-            Rotation rotation = new(degrees);
+            Rotation rotation = new Rotation(degrees);
 
             Vector2 result = rotation.ToVector();
 
@@ -188,7 +188,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         public void SetDirection_ReturnsCorrectRotation(
             float x, float y, float expected)
         {
-            Rotation rotation = new(30f);
+            Rotation rotation = new Rotation(30f);
 
             rotation.SetDirection(new Vector2(x, y));
 
@@ -204,7 +204,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         public void SetDirection_WithNearZeroVector_PreservesRotation(
             float x, float y)
         {
-            Rotation rotation = new(45f);
+            Rotation rotation = new Rotation(45f);
 
             rotation.SetDirection(new Vector2(x, y));
 
@@ -293,8 +293,8 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         [InlineData(-135f)]
         public void VectorRoundTrip_PreservesRotation(float degrees)
         {
-            Rotation original = new(degrees);
-            Rotation reconstructed = new();
+            Rotation original = new Rotation(degrees);
+            Rotation reconstructed = new Rotation();
 
             reconstructed.SetDirection(original.ToVector());
 

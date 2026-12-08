@@ -7,7 +7,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         [Fact]
         public void Constructor_AssignProperties()
         {
-            RectangleFloat rect = new(10, 20, 30, 40);
+            RectangleFloat rect = new RectangleFloat(10, 20, 30, 40);
 
             Assert.Equal(10f, rect.X);
             Assert.Equal(20f, rect.Y);
@@ -18,7 +18,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         [Fact]
         public void Boundaries_ReturnCorrectValues()
         {
-            RectangleFloat rect = new(10, 20, 30, 40);
+            RectangleFloat rect = new RectangleFloat(10, 20, 30, 40);
 
             Assert.Equal(10f, rect.Left);
             Assert.Equal(20f, rect.Top);
@@ -43,7 +43,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         public void Contains_ReturnsCorrectResult(
             float x, float y, bool expected)
         {
-            RectangleFloat rect = new(10, 20, 30, 40);
+            RectangleFloat rect = new RectangleFloat(10, 20, 30, 40);
 
             Assert.Equal(expected, rect.Contains(x, y));
         }
@@ -66,17 +66,19 @@ namespace Fletch.UnitTests.Core.Math.Geometry
             float x, float y, float width, float height,
             bool expected)
         {
-            RectangleFloat rect = new(10, 20, 30, 40);
-            RectangleFloat other = new(x, y, width, height);
+            RectangleFloat rect = new RectangleFloat(10, 20, 30, 40);
+            RectangleFloat other = new RectangleFloat(x, y, width, height);
+            RectangleInt otherInt = new RectangleInt((int)x, (int)y, (int)width, (int)height);
 
             Assert.Equal(expected, rect.Intersects(other));
+            Assert.Equal(expected, rect.Intersects(otherInt));
             Assert.Equal(expected, other.Intersects(rect));
         }
 
         [Fact]
         public void ZeroSizeRectangle_ContainsOnlyItsPosition()
         {
-            RectangleFloat rect = new(10, 20, 0, 0);
+            RectangleFloat rect = new RectangleFloat(10, 20, 0, 0);
 
             Assert.True(rect.Contains(10, 20));
             Assert.False(rect.Contains(11, 20));
@@ -86,7 +88,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         [Fact]
         public void NegativePosition_ReturnsCorrectResults()
         {
-            RectangleFloat rect = new(-20, -20, 10, 10);
+            RectangleFloat rect = new RectangleFloat(-20, -20, 10, 10);
 
             Assert.Equal(-10f, rect.Right);
             Assert.Equal(-10f, rect.Bottom);
@@ -94,8 +96,10 @@ namespace Fletch.UnitTests.Core.Math.Geometry
             Assert.True(rect.Contains(-15, -15));
             Assert.False(rect.Contains(0, 0));
 
-            Assert.True(rect.Intersects(new(-15, -15, 10, 10)));
-            Assert.False(rect.Intersects(new(0, 0, 10, 10)));
+            Assert.True(rect.Intersects(new RectangleFloat(-15, -15, 10, 10)));
+            Assert.True(rect.Intersects(new RectangleInt(-15, -15, 10, 10)));
+            Assert.False(rect.Intersects(new RectangleFloat(0, 0, 10, 10)));
+            Assert.False(rect.Intersects(new RectangleInt(0, 0, 10, 10)));
         }
     }
 }

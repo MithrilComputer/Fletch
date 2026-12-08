@@ -98,9 +98,9 @@ namespace Fletch.UnitTests.Core.Math.Geometry
             float originX, float originY,
             float rotationDegrees)
         {
-            Vector2 position = new(positionX, positionY);
-            Vector2 size = new(width, height);
-            Vector2 origin = new(originX, originY);
+            Vector2 position = new Vector2(positionX, positionY);
+            Vector2 size = new Vector2(width, height);
+            Vector2 origin = new Vector2(originX, originY);
 
             float rotation = rotationDegrees * (MathF.PI / 180f);
 
@@ -118,8 +118,8 @@ namespace Fletch.UnitTests.Core.Math.Geometry
                 new Vector2(width, height)
             };
 
-            Vector2 min = new(float.PositiveInfinity);
-            Vector2 max = new(float.NegativeInfinity);
+            Vector2 min = new Vector2(float.PositiveInfinity);
+            Vector2 max = new Vector2(float.NegativeInfinity);
 
             foreach (Vector2 corner in corners)
             {

@@ -19,7 +19,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         [InlineData(int.MaxValue, int.MinValue)]
         public void Constructor_AssignsComponents(int x, int y)
         {
-            Vector2Int vector = new(x, y);
+            Vector2Int vector = new Vector2Int(x, y);
 
             Assert.Equal(x, vector.X);
             Assert.Equal(y, vector.Y);
@@ -28,7 +28,7 @@ namespace Fletch.UnitTests.Core.Math.Geometry
         [Fact]
         public void DefaultConstructor_InitializesToZero()
         {
-            Vector2Int vector = new();
+            Vector2Int vector = new Vector2Int();
 
             Assert.Equal(0, vector.X);
             Assert.Equal(0, vector.Y);

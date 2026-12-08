@@ -15,7 +15,7 @@ namespace Fletch.UnitTests.Core.Time
             float delta, double totalSeconds)
         {
             TimeSpan total = TimeSpan.FromSeconds(totalSeconds);
-            FixedTimeStep timeStep = new(delta, total);
+            FixedTimeStep timeStep = new FixedTimeStep(delta, total);
 
             Assert.Equal(delta, timeStep.Delta);
             Assert.Equal(total, timeStep.Total);
@@ -24,7 +24,7 @@ namespace Fletch.UnitTests.Core.Time
         [Fact]
         public void DefaultConstructor_InitializesToZero()
         {
-            FixedTimeStep timeStep = new();
+            FixedTimeStep timeStep = new FixedTimeStep();
 
             Assert.Equal(0f, timeStep.Delta);
             Assert.Equal(TimeSpan.Zero, timeStep.Total);
@@ -34,7 +34,7 @@ namespace Fletch.UnitTests.Core.Time
         public void Constructor_PreservesTimeSpanPrecision()
         {
             TimeSpan total = TimeSpan.FromTicks(123456789);
-            FixedTimeStep timeStep = new(0.02f, total);
+            FixedTimeStep timeStep = new FixedTimeStep(0.02f, total);
 
             Assert.Equal(123456789L, timeStep.Total.Ticks);
         }
