@@ -54,10 +54,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "GettingStarted", "GettingSt
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Images", "Images", "{B640BAE5-83DE-4ECB-BDE6-0287215196A1}"
 	ProjectSection(SolutionItems) = preProject
+		Docs\Images\FletchGameExample1.png = Docs\Images\FletchGameExample1.png
 		Docs\Images\NoBorderAndDropShadow.png = Docs\Images\NoBorderAndDropShadow.png
 		Docs\Images\NoBorderAndDropShadow200.png = Docs\Images\NoBorderAndDropShadow200.png
 		Docs\Images\NoBorderAndDropShadow400.png = Docs\Images\NoBorderAndDropShadow400.png
 		Docs\Images\NoBorderAndDropShadow600.png = Docs\Images\NoBorderAndDropShadow600.png
+		Docs\Images\ParticleSimArt.png = Docs\Images\ParticleSimArt.png
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Architecture", "Architecture", "{26DE3F39-8A72-4E58-B844-3E4461997372}"

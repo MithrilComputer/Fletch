@@ -38,6 +38,17 @@ In short, the philosophy behind Fletch is simplicity over ease of use.
 
 Also yes, I will be making a GUI for it, later. I know code first things can be scary.
 
+## Showcase
+
+<p align="center">
+  <img src="Docs/Images/FletchGameExample1.png" height="250" alt="Example Game">
+  <img src="Docs/Images/ParticleSimArt.png" height="250" alt="Particle Simulation">
+</p>
+
+<p align="center">
+  <i>Example game and simple particle simulation created with Fletch.</i>
+</p>
+
 ## Features
 - Component based Scene Object architecture
 - Scene management
