@@ -36,7 +36,7 @@ namespace Fletch.Engine.Hierarchy.Objects
 
     public abstract class SceneObject<T> : SceneObject where T : SceneObject<T>
     {
-        protected readonly List<T> children = new();
+        protected readonly List<T> children = new List<T>();
 
         public T? Parent { get; protected set; }
 
@@ -61,6 +61,8 @@ namespace Fletch.Engine.Hierarchy.Objects
                     throw new InvalidOperationException("Cannot parent objects across scenes.");
             }
 
+            //TODO Implement circular dependacy issue fix, once I figure out how lol
+
             T self = (T)this;
 
             Parent?.children.Remove(self);
@@ -72,6 +74,38 @@ namespace Fletch.Engine.Hierarchy.Objects
             OnParentChanged();
 
             HostScene.OnHierarchyChange(this);
+        }
+
+        public bool MoveComponentUp(T Component)
+        {
+            int index = children.IndexOf(Component);
+
+            if (index <= 0)
+                return false;
+
+            T temp = children[index - 1];
+
+            children[index - 1] = children[index];
+
+            children[index] = temp;
+
+            return true;
+        }
+
+        public bool MoveComponentDown(T Component)
+        {
+            int index = children.IndexOf(Component);
+
+            if (index < 0 || index >= children.Count - 1)
+                return false;
+
+            T temp = children[index + 1];
+
+            children[index + 1] = children[index];
+
+            children[index] = temp;
+
+            return true;
         }
 
         protected virtual void OnParentChanged() { }

@@ -75,11 +75,11 @@ namespace Fletch.Engine.Hierarchy.Objects
         /// </summary>
         /// <typeparam name="T">The component type.</typeparam>
         /// <returns>The component, or null if none exists.</returns>
-        public T? GetComponent<T>() where T : GameObjectComponent
+        public T? GetComponent<T>()
         {
             if (components.Count == 0)
             {
-                return null;
+                return default;
             }
 
             foreach (GameObjectComponent component in components)
@@ -90,7 +90,7 @@ namespace Fletch.Engine.Hierarchy.Objects
                 }
             }
 
-            return null;
+            return default;
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace Fletch.Engine.Hierarchy.Objects
         /// </summary>
         /// <typeparam name="T">The component type.</typeparam>
         /// <returns>A list of matching components.</returns>
-        public List<T> GetComponents<T>() where T : GameObjectComponent
+        public List<T> GetComponents<T>()
         {
             if (components.Count == 0)
             {

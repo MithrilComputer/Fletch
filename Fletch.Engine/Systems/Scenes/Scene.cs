@@ -20,7 +20,14 @@ namespace Fletch.Engine.Systems.Scenes
 
         private bool disposed = false;
 
-        private readonly List<SceneObject> sceneObjects = new List<SceneObject>();
+        private readonly List<SceneObject> sceneObjects;
+
+        private readonly List<GameObject> gameObjectRoots;
+        private readonly List<UIObject> uiObjectRoots;
+
+
+        public IReadOnlyList<GameObject> GameObjectRoots => gameObjectRoots;
+        public IReadOnlyList<UIObject> UIObjectRoots => uiObjectRoots;
 
         private readonly HashSet<SceneObject> pendingDestruction = new HashSet<SceneObject>();
 
@@ -35,6 +42,11 @@ namespace Fletch.Engine.Systems.Scenes
             this.logger = logger;
 
             this.sceneObjectFactory = sceneObjectFactory;
+
+            sceneObjects = new List<SceneObject>();
+
+            gameObjectRoots = new List<GameObject>();
+            uiObjectRoots = new List<UIObject>();
 
             SystemManager = new SubSystemManager(subSystemFactory, this);
         }
@@ -84,7 +96,31 @@ namespace Fletch.Engine.Systems.Scenes
             if (disposed)
                 return;
 
+            switch (sceneObject)
+            {
+                case UIObject uiObject:
+                    UpdateRootMembership(uiObjectRoots, uiObject);
+                    break;
+
+                case GameObject gameObject:
+                    UpdateRootMembership(gameObjectRoots, gameObject);
+                    break;
+            }
+
             HierarchyChanged?.Invoke(sceneObject);
+        }
+
+        private static void UpdateRootMembership<T>(List<T> roots, T obj) where T : SceneObject<T>
+        {
+            if (obj.Parent == null)
+            {
+                if (!roots.Contains(obj))
+                    roots.Add(obj);
+            }
+            else
+            {
+                roots.Remove(obj);
+            }
         }
 
         /// <summary>
