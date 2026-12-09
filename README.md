@@ -20,7 +20,7 @@ The main goal of Fletch is to provide a very simple and understandable engine fo
 
 The development style at the current stage is very much like a code first Unity2D. I designed it this way so that new devs using Fletch can get started relatively quickly and easily. 
 But Keep in mind going forward that the engine is a open prototype, dont expect everything to work or be tested extesively. 
-Version 0.2.0 will bring far more stability once its reached as the next milestone update.
+Version 0.2.0 will bring far more stability once its reached as the next milestone update. See the [Development Roadmap](ROADMAP.md) for more info.
 
 The 2D part is the main focus of Fletch, by focusing purely on 2D, the engine can operate in a very simple and understandable way compared to unity's 3D to 2D workflow.
 This means no quaternions, weird raycasting, separate components for 3D and 2D, etc. This point was the main inspiration for the creation of Fletch as I found it very frustrating to work with Unity2D.
