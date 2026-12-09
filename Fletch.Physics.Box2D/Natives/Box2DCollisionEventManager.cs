@@ -11,8 +11,7 @@ namespace Fletch.Physics.Box2D.Natives
     {
         private readonly ColliderRegistry colliderRegistry;
 
-        private readonly List<BackendCollisionEvent> eventInfos =
-                new List<BackendCollisionEvent>();
+        private readonly List<BackendCollisionEvent> eventInfos = new List<BackendCollisionEvent>();
 
         public Box2DCollisionEventManager(ColliderRegistry colliderRegistry)
         {

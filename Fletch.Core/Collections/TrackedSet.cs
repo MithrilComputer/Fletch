@@ -89,7 +89,7 @@ namespace Fletch.Core.Collections
         /// </summary>
         public void AddImediate(T item)
         {
-            if(items.Contains(item))
+            if(!items.Contains(item))
                 items.Add(item);
 
             set.Add(item);

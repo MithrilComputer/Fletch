@@ -15,10 +15,12 @@
 ![Last Commit](https://img.shields.io/github/last-commit/MithrilComputer/Fletch?style=for-the-badge&cacheSeconds=3600)
 ![Development Time](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwaka.mithrildesign.net%2Fapi%2Fcompat%2Fshields%2Fv1%2FDrew%2Finterval%3Aany%2Fproject%3AFletch&query=%24.message&label=Development%20Time&color=2F855A&style=for-the-badge&cacheSeconds=3600)
 
-Fletch is a lightweight, purely 2D game engine written in C#.
+Fletch is a lightweight, purely 2D game engine written in C# (Open Prototype).
 The main goal of Fletch is to provide a very simple and understandable engine for beginners, and flexible enough for advanced developers.
 
-The development style at the current stage is very much like a code first Unity2D. I designed it this way so that new devs using Fletch can get started relatively quickly and easily.
+The development style at the current stage is very much like a code first Unity2D. I designed it this way so that new devs using Fletch can get started relatively quickly and easily. 
+But Keep in mind going forward that the engine is a open prototype, dont expect everything to work or be tested extesively. 
+Version 0.2.0 will bring far more stability once its reached as the next milestone update.
 
 The 2D part is the main focus of Fletch, by focusing purely on 2D, the engine can operate in a very simple and understandable way compared to unity's 3D to 2D workflow.
 This means no quaternions, weird raycasting, separate components for 3D and 2D, etc. This point was the main inspiration for the creation of Fletch as I found it very frustrating to work with Unity2D.
