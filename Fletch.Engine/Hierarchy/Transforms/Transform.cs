@@ -23,7 +23,7 @@ namespace Fletch.Engine.Hierarchy.Transforms
         public Matrix3x2 WorldMatrix =>
             Parent == null ? LocalMatrix : LocalMatrix * Parent.WorldMatrix;
 
-        internal Transform(Transform parent)
+        internal Transform(Transform? parent)
         {
             Parent = parent;
             LocalRotation = new Rotation();

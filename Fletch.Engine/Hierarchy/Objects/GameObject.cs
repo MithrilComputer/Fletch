@@ -16,7 +16,7 @@ namespace Fletch.Engine.Hierarchy.Objects
         /// <summary>
         /// Gets the GameObject's transform.
         /// </summary>
-        public Transform Transform { get; } = new Transform();
+        public Transform Transform { get; }
 
         private bool disposed = false;
 
@@ -36,7 +36,7 @@ namespace Fletch.Engine.Hierarchy.Objects
 
             this.hostScene = hostScene;
 
-            Transform = new Transform();
+            Transform = new Transform(null);
         }
 
         protected override void OnParentChanged()
