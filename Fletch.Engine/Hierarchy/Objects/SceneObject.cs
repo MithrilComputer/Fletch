@@ -46,6 +46,15 @@ namespace Fletch.Engine.Hierarchy.Objects
 
         public int ChildCount => children.Count;
 
+        public bool Enabled
+        {
+            // Recursive solution, if it proves to be too inefficient then swap to caching later.
+            get => enabled && (Parent?.Enabled ?? true);
+            set => enabled = value;
+        }
+
+        private bool enabled = true;
+
         public void SetParent(T? parent)
         {
             ObjectDisposedException.ThrowIf(IsDisposed, this);
