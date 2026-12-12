@@ -188,7 +188,6 @@ FodyWeavers.xsd
 # Libs
 !Fletch.Audio.Silk.NET.OpenAL/OpenAL32.dll
 
-
 # Unit test results and code coverage
 **/TestResults/
 **/CoverageReport/

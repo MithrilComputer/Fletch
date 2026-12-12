@@ -68,9 +68,17 @@ namespace Fletch.Engine.Hierarchy.Objects
 
                 if (parent.HostScene != HostScene)
                     throw new InvalidOperationException("Cannot parent objects across scenes.");
-            }
 
-            //TODO Implement circular dependacy issue fix, once I figure out how lol
+                T? current = parent;
+
+                while (current != null)
+                {
+                    if (ReferenceEquals(current, this))
+                        return;
+
+                    current = current.Parent;
+                }
+            }
 
             T self = (T)this;
 
@@ -82,7 +90,7 @@ namespace Fletch.Engine.Hierarchy.Objects
 
             OnParentChanged();
 
-            HostScene.OnHierarchyChange(this);
+            HostScene?.OnHierarchyChange(this);
         }
 
         public bool MoveComponentUp(T Component)

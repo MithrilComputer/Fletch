@@ -5,6 +5,8 @@ namespace Fletch.UnitTests.TestDoubles
 {
     internal sealed class TestSceneObject : SceneObject<TestSceneObject>
     {
+        public int ParentChangedCount { get; private set; }
+
         public TestSceneObject(uint id, string name, Scene scene) : base(id, name, scene)
         {
 
@@ -14,9 +16,7 @@ namespace Fletch.UnitTests.TestDoubles
 
         protected override void OnParentChanged()
         {
-
-
-
+            ParentChangedCount++;
         }
 
         protected override void OnDispose()
