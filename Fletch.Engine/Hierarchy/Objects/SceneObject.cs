@@ -93,7 +93,7 @@ namespace Fletch.Engine.Hierarchy.Objects
             HostScene?.OnHierarchyChange(this);
         }
 
-        public bool MoveComponentUp(T Component)
+        public bool MoveChildUp(T Component)
         {
             int index = children.IndexOf(Component);
 
@@ -109,7 +109,7 @@ namespace Fletch.Engine.Hierarchy.Objects
             return true;
         }
 
-        public bool MoveComponentDown(T Component)
+        public bool MoveChildDown(T Component)
         {
             int index = children.IndexOf(Component);
 
@@ -126,6 +126,17 @@ namespace Fletch.Engine.Hierarchy.Objects
         }
 
         protected virtual void OnParentChanged() { }
+
+        protected sealed override void OnDispose()
+        {
+            Parent?.children.Remove((T)this);
+
+            Parent = null;
+
+            OnObjectDispose();
+        }
+
+        protected virtual void OnObjectDispose() { }
 
         protected SceneObject(uint id, string name, Scene hostScene) : base(id, name, hostScene) {}
     }

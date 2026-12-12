@@ -230,7 +230,7 @@ namespace Fletch.Engine.Hierarchy.Objects
             hostScene.MarkObjectForDistruction(this);
         }
 
-        protected override void OnDispose()
+        protected override void OnObjectDispose()
         {
             if (disposed)
                 return;

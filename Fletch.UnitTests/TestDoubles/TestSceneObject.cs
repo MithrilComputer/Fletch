@@ -7,6 +7,8 @@ namespace Fletch.UnitTests.TestDoubles
     {
         public int ParentChangedCount { get; private set; }
 
+        public int DisposeCount { get; private set; }
+
         public TestSceneObject(uint id, string name, Scene scene) : base(id, name, scene)
         {
 
@@ -19,11 +21,9 @@ namespace Fletch.UnitTests.TestDoubles
             ParentChangedCount++;
         }
 
-        protected override void OnDispose()
+        protected override void OnObjectDispose()
         {
-
-
-
+            DisposeCount++;
         }
 
         public override void Destroy()
