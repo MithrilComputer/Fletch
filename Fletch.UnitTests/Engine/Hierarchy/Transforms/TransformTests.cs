@@ -202,5 +202,23 @@ namespace Fletch.UnitTests.Engine.Hierarchy.Transforms
             Assert.Equal(-14f, result.X, 4);
             Assert.Equal(32f, result.Y, 4);
         }
+
+        [Fact]
+        public void SetParent_NewParent_PreservesLocalTransform()
+        {
+            Transform testTransformA = new Transform(null);
+            Transform testTransformB = new Transform(testTransformA);
+            Transform testTransformC = new Transform(null);
+
+            testTransformB.LocalPosition = new Vector2(5, 10);
+            testTransformB.LocalScale = new Vector2(2, 3);
+            testTransformB.LocalRotation.SetDegrees(45);
+
+            testTransformB.SetParent(testTransformC);
+
+            Assert.Equal(new Vector2(5, 10), testTransformB.LocalPosition);
+            Assert.Equal(new Vector2(2, 3), testTransformB.LocalScale);
+            Assert.Equal(45f, testTransformB.LocalRotation.Degrees, 4);
+        }
     }
 }
