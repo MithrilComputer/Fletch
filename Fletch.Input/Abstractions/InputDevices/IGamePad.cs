@@ -62,9 +62,7 @@ namespace Fletch.Input.Abstractions.InputDevices
 
         /// <summary>
         /// Gets whether the specified button was pressed this frame.
-        /// </summary>
-        /// <param name="buttonCode"></param>
-        /// <returns></returns>
+        /// </summary
         bool GetButtonDown(GamepadButtonCode buttonCode);
 
         /// <summary>
@@ -75,7 +73,7 @@ namespace Fletch.Input.Abstractions.InputDevices
         /// <summary>
         /// Gets the current state of the specified axis.
         /// </summary>
-        float GetAxis(ControllerAxisCode axis);
+        float GetAxis(GamepadAxisCode axis);
 
         /// <summary>
         /// Vibrates the controller continuously until changed or stopped.

@@ -16,8 +16,8 @@
         public KeyCode KeyboardAxisPositive { get; init; }
         public KeyCode KeyboardAxisNegative { get; init; }
 
-        public ControllerAxisCode ControllerAxisPositive { get; init; }
-        public ControllerAxisCode ControllerAxisNegative { get; init; }
+        public GamepadAxisCode ControllerAxisPositive { get; init; }
+        public GamepadAxisCode ControllerAxisNegative { get; init; }
 
         public GamepadButtonCode ControllerButtonPositive { get; init; }
         public GamepadButtonCode ControllerButtonNegative { get; init; }

@@ -42,8 +42,8 @@ namespace Fletch.Input.API
         /// </summary>
         public event Action<int>? OnControllerConnected
         {
-            add => backend.OnControllerConnected += value;
-            remove => backend.OnControllerConnected -= value;
+            add => backend.OnGamepadConnected += value;
+            remove => backend.OnGamepadConnected -= value;
         }
 
         /// <summary>
@@ -51,8 +51,8 @@ namespace Fletch.Input.API
         /// </summary>
         public event Action<int>? OnControllerDisconnected
         {
-            add => backend.OnControllerDisconnected += value;
-            remove => backend.OnControllerDisconnected -= value;
+            add => backend.OnGamepadDisconnected += value;
+            remove => backend.OnGamepadDisconnected -= value;
         }
 
         internal InputService(IInputBackend backend)

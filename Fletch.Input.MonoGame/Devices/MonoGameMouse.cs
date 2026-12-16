@@ -1,81 +1,54 @@
 ﻿using Fletch.Core.Math.Geometry;
 using Fletch.Input.Abstractions.InputDevices;
 using Fletch.Input.Model;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
-using System.Numerics;
 
 namespace Fletch.Input.MonoGame.Devices
 {
     internal class MonoGameMouse : IMouse
     {
+        /// <inheritdoc/>
+        public CursorState CursorState { get; set; } = CursorState.Visible;
+
+        /// <inheritdoc/>
+        public int WheelPosition => currentMouseState.ScrollWheelValue;
+
+        /// <inheritdoc/>
+        public int X => currentMouseState.X;
+
+        /// <inheritdoc/>
+        public int Y => currentMouseState.Y;
+
+        /// <inheritdoc/>
+        public float NormalizedX => currentMouseState.X / windowResolution.X;
+
+        /// <inheritdoc/>
+        public float NormalizedY => currentMouseState.Y / windowResolution.Y;
+
+        /// <inheritdoc/>
+        public int WheelDelta => currentMouseState.ScrollWheelValue - previousMouseState.ScrollWheelValue;
+
+        /// <inheritdoc/>
+        public float WheelDeltaNormalized => WheelDelta / 120f;
+
+        /// <inheritdoc/>
+        public int DeltaX => currentMouseState.X - previousMouseState.X;
+
+        /// <inheritdoc/>
+        public int DeltaY => currentMouseState.Y - previousMouseState.Y;
+
+        /// <inheritdoc/>
+        public float NormalizedDeltaX => (currentMouseState.X - previousMouseState.X) / windowResolution.X;
+
+        /// <inheritdoc/>
+        public float NormalizedDeltaY => (currentMouseState.Y - previousMouseState.Y) / windowResolution.Y;
+
+
         private MouseState currentMouseState;
         private MouseState previousMouseState;
 
         private Vector2Int windowResolution;
 
-
-        /// <summary>
-        /// The current visibility state of the mouse cursor.
-        /// </summary>
-        public CursorState CursorState { get; set; } = CursorState.Visible;
-
-        /// <summary>
-        /// The current cumulative position of the mouse wheel since the start of the game in ticks.
-        /// </summary>
-        public int WheelPosition => currentMouseState.ScrollWheelValue;
-
-        /// <summary>
-        /// The current X position of the mouse cursor in relation to the window.
-        /// </summary>
-        /// <remarks> This value is in pixels. </remarks>
-        public int X => currentMouseState.X;
-
-        /// <summary>
-        /// The current Y position of the mouse cursor in relation to the window.
-        /// </summary>
-        /// <remarks> This value is in pixels. </remarks>
-        public int Y => currentMouseState.Y;
-
-        /// <summary>
-        /// The current normalized X position of the mouse cursor in relation to the window.
-        /// </summary>
-        public float NormalizedX => currentMouseState.X / windowResolution.X;
-
-        /// <summary>
-        /// The current normalized Y position of the mouse cursor in relation to the window.
-        /// </summary>
-        public float NormalizedY => currentMouseState.Y / windowResolution.Y;
-
-        /// <summary>
-        /// The change in the mouse wheel position since the last update.
-        /// </summary>
-        public int WheelDelta => currentMouseState.ScrollWheelValue - previousMouseState.ScrollWheelValue;
-
-        /// <summary>
-        /// The normalized change in the mouse wheel position since the last update.
-        /// </summary>
-        public float WheelDeltaNormalized => WheelDelta / 120f;
-
-        /// <summary>
-        /// Change in the X position of the mouse cursor since the last update.
-        /// </summary>
-        public int DeltaX => currentMouseState.X - previousMouseState.X;
-
-        /// <summary>
-        /// Change in the Y position of the mouse cursor since the last update.
-        /// </summary>
-        public int DeltaY => currentMouseState.Y - previousMouseState.Y;
-
-        /// <summary>
-        /// Normalized change in the X position of the mouse cursor since the last update.
-        /// </summary>
-        public float NormalizedDeltaX => (currentMouseState.X - previousMouseState.X) / windowResolution.X;
-
-        /// <summary>
-        /// Normalized change in the Y position of the mouse cursor since the last update.
-        /// </summary>
-        public float NormalizedDeltaY => (currentMouseState.Y - previousMouseState.Y) / windowResolution.Y;
 
         public MonoGameMouse(MouseState initialState, Vector2Int windowResolution)
         {
@@ -85,6 +58,7 @@ namespace Fletch.Input.MonoGame.Devices
             this.windowResolution = windowResolution;
         }
 
+        /// <inheritdoc/>
         public float GetAxis(MouseAxisCode axis)
         {
             return axis switch
@@ -99,26 +73,20 @@ namespace Fletch.Input.MonoGame.Devices
             };
         }
 
-        /// <summary>
-        /// Updates the mouse state.
-        /// </summary>
+        /// <inheritdoc/>
         public void UpdateMouseState(MouseState mouseState)
         {
             previousMouseState = currentMouseState;
             currentMouseState = mouseState;
         }
 
-        /// <summary>
-        /// Gets the current state of the specified mouse button.
-        /// </summary>
+        /// <inheritdoc/>
         public bool GetButton(MouseButtonCode buttonCode)
         {
             return GetButtonFromCode(currentMouseState, buttonCode);
         }
 
-        /// <summary>
-        /// Gets whether the specified mouse button was pressed this frame.
-        /// </summary>
+        /// <inheritdoc/>
         public bool GetButtonDown(MouseButtonCode buttonCode)
         {
             bool current = GetButtonFromCode(currentMouseState, buttonCode);
@@ -127,9 +95,7 @@ namespace Fletch.Input.MonoGame.Devices
             return current && !previous;
         }
 
-        /// <summary>
-        /// Gets whether the specified mouse button was released this frame.
-        /// </summary>
+        /// <inheritdoc/>
         public bool GetButtonUp(MouseButtonCode buttonCode)
         {
             bool current = GetButtonFromCode(currentMouseState, buttonCode);
@@ -148,26 +114,15 @@ namespace Fletch.Input.MonoGame.Devices
         /// </summary>
         private static bool GetButtonFromCode(MouseState state, MouseButtonCode buttonCode)
         {
-            switch (buttonCode)
+            return buttonCode switch
             {
-                case MouseButtonCode.Left:
-                    return state.LeftButton == ButtonState.Pressed;
-
-                case MouseButtonCode.Right:
-                    return state.RightButton == ButtonState.Pressed;
-
-                case MouseButtonCode.Middle:
-                    return state.MiddleButton == ButtonState.Pressed;
-
-                case MouseButtonCode.Button4:
-                    return state.XButton1 == ButtonState.Pressed;
-
-                case MouseButtonCode.Button5:
-                    return state.XButton2 == ButtonState.Pressed;
-
-                default:
-                    return false;
-            }
+                MouseButtonCode.Left => state.LeftButton == ButtonState.Pressed,
+                MouseButtonCode.Right => state.RightButton == ButtonState.Pressed,
+                MouseButtonCode.Middle => state.MiddleButton == ButtonState.Pressed,
+                MouseButtonCode.Button4 => state.XButton1 == ButtonState.Pressed,
+                MouseButtonCode.Button5 => state.XButton2 == ButtonState.Pressed,
+                _ => false,
+            };
         }
     }
 }

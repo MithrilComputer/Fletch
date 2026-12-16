@@ -9,49 +9,33 @@ namespace Fletch.Input.MonoGame.Backend
 {
     internal class MonoGameInputBackend : IInputBackend, IDisposable
     {
+        /// <inheritdoc/>
+        public IKeyboard KeyboardDevice => keyboardDevice;
+
+        /// <inheritdoc/>
+        public IMouse MouseDevice => mouseDevice;
+
+        /// <inheritdoc/>
+        public ReadOnlySpan<IGamepad> GamepadSlots => gamepadDevices;
+
+        /// <inheritdoc/>
+        public byte MaxControllerCount { get; } = 4;
+
+        /// <inheritdoc/>
+        public bool AnyGamepadConnected { get; private set; }
+
+        /// <inheritdoc/>
+        public int NumberOfConnectedGamepads { get; private set; }
+
+        /// <inheritdoc/>
+        public event Action<int>? OnGamepadDisconnected;
+
+        /// <inheritdoc/>
+        public event Action<int>? OnGamepadConnected;
+
         private readonly MonoGameKeyboard keyboardDevice;
         private readonly MonoGameMouse mouseDevice;
         private readonly MonoGameGamepad[] gamepadDevices;
-
-        /// <summary>
-        /// The keyboard input device.
-        /// </summary>
-        public IKeyboard KeyboardDevice => keyboardDevice;
-
-        /// <summary>
-        /// The mouse input device.
-        /// </summary>
-        public IMouse MouseDevice => mouseDevice;
-
-        /// <summary>
-        /// All Gamepad slots.
-        /// </summary>
-        public ReadOnlySpan<IGamepad> GamepadSlots => gamepadDevices;
-
-        /// <summary>
-        /// The maximum number of supported controllers.
-        /// </summary>
-        public byte MaxControllerCount { get; } = 4;
-
-        /// <summary>
-        /// If any gamepad is currently connected.
-        /// </summary>
-        public bool AnyGamepadConnected { get; private set; }
-
-        /// <summary>
-        /// Number of currently connected gamepads.
-        /// </summary>
-        public int NumberOfConnectedGamepads { get; private set; }
-
-        /// <summary>
-        /// Fired when a controller is disconnected.
-        /// </summary>
-        public event Action<int>? OnControllerDisconnected;
-
-        /// <summary>
-        /// Fired when a controller is connected.
-        /// </summary>
-        public event Action<int>? OnControllerConnected;
 
         private EventHandler<EventArgs>? windowResizeHandler;
 
@@ -80,14 +64,12 @@ namespace Fletch.Input.MonoGame.Backend
 
                 if (gamepadInitialState.IsConnected)
                 {
-                    OnControllerConnected?.Invoke(gamepadSlot);
+                    OnGamepadConnected?.Invoke(gamepadSlot);
                 }
             }
         }
 
-        /// <summary>
-        /// Updates the states of all input devices, fires connection events, and otherwise syncs the backend with the current input state.
-        /// </summary>
+        /// <inheritdoc/>
         public void UpdateBackend()
         {
             keyboardDevice.UpdateKeyboardState(Keyboard.GetState());
@@ -103,11 +85,11 @@ namespace Fletch.Input.MonoGame.Backend
 
                 if (newState.IsConnected && !gamepadDevices[gamepadSlot].IsConnected)
                 {
-                    OnControllerConnected?.Invoke(gamepadSlot);
+                    OnGamepadConnected?.Invoke(gamepadSlot);
                 }
                 else if (!newState.IsConnected && gamepadDevices[gamepadSlot].IsConnected)
                 {
-                    OnControllerDisconnected?.Invoke(gamepadSlot);
+                    OnGamepadDisconnected?.Invoke(gamepadSlot);
                 }
 
                 gamepadDevices[gamepadSlot].UpdateGamepadState(newState);

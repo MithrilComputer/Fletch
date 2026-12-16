@@ -110,16 +110,16 @@ namespace Fletch.Input.MonoGame.Devices
             }
         }
 
-        public float GetAxis(ControllerAxisCode axis)
+        public float GetAxis(GamepadAxisCode axis)
         {
             return axis switch
             {
-                ControllerAxisCode.LeftThumbstickX => LeftThumbstick.X,
-                ControllerAxisCode.LeftThumbstickY => LeftThumbstick.Y,
-                ControllerAxisCode.RightThumbstickX => RightThumbstick.X,
-                ControllerAxisCode.RightThumbstickY => RightThumbstick.Y,
-                ControllerAxisCode.LeftTrigger => LeftTrigger,
-                ControllerAxisCode.RightTrigger => RightTrigger,
+                GamepadAxisCode.LeftThumbstickX => LeftThumbstick.X,
+                GamepadAxisCode.LeftThumbstickY => LeftThumbstick.Y,
+                GamepadAxisCode.RightThumbstickX => RightThumbstick.X,
+                GamepadAxisCode.RightThumbstickY => RightThumbstick.Y,
+                GamepadAxisCode.LeftTrigger => LeftTrigger,
+                GamepadAxisCode.RightTrigger => RightTrigger,
                 _ => 0f,
             };
         }

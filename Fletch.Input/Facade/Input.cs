@@ -2,7 +2,7 @@
 
 namespace Fletch.Input.Facade
 {
-    public static class Input
+    internal static class Input
     {
         private static IInputBackend? inputBackend;
 

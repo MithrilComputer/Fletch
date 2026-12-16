@@ -20,11 +20,6 @@ namespace Fletch.Input.Abstractions.Backends
         ReadOnlySpan<IGamepad> GamepadSlots { get; }
 
         /// <summary>
-        /// The maximum number of supported controllers.
-        /// </summary>
-        byte MaxControllerCount { get; }
-
-        /// <summary>
         /// True if at least one gamepad is currently connected.
         /// </summary>
         bool AnyGamepadConnected { get; }
@@ -37,12 +32,12 @@ namespace Fletch.Input.Abstractions.Backends
         /// <summary>
         /// Event fired when a controller is connected.
         /// </summary>
-        event Action<int>? OnControllerConnected;
+        event Action<int>? OnGamepadConnected;
 
         /// <summary>
         /// Event fired when a controller is disconnected.
         /// </summary>
-        event Action<int>? OnControllerDisconnected;
+        event Action<int>? OnGamepadDisconnected;
 
         /// <summary>
         /// Polls hardware and updates all device states.

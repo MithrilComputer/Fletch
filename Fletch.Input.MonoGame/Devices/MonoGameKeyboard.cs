@@ -15,9 +15,7 @@ namespace Fletch.Input.MonoGame.Devices
             previousKeyboardState = initialState;
         }
 
-        /// <summary>
-        /// Updates the keyboard state.
-        /// </summary>
+        /// <inheritdoc/>
         public void UpdateKeyboardState(KeyboardState state)
         {
             previousKeyboardState = currentKeyboardState;
@@ -25,17 +23,13 @@ namespace Fletch.Input.MonoGame.Devices
             currentKeyboardState = state;
         }
 
-        /// <summary>
-        /// Gets the current state of the specified key.
-        /// </summary>
+        /// <inheritdoc/>
         public bool GetKey(KeyCode keyCode)
         {
             return currentKeyboardState.IsKeyDown(ConvertKeycodeToKeys(keyCode));
         }
 
-        /// <summary>
-        /// Gets whether the specified key was pressed this frame.
-        /// </summary>
+        /// <inheritdoc/>
         public bool GetKeyDown(KeyCode keyCode)
         {
             Keys key = ConvertKeycodeToKeys(keyCode);
@@ -44,9 +38,7 @@ namespace Fletch.Input.MonoGame.Devices
                 && previousKeyboardState.IsKeyUp(key);
         }
 
-        /// <summary>
-        /// Gets whether the specified key was released this frame.
-        /// </summary>
+        /// <inheritdoc/>
         public bool GetKeyUp(KeyCode keyCode)
         {
             Keys key = ConvertKeycodeToKeys(keyCode);

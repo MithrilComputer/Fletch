@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Fletch.Core\Fletch.Core.csproj" />
     <ProjectReference Include="..\Fletch.Input\Fletch.Input.csproj" />
   </ItemGroup>
 

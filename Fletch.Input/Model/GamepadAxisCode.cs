@@ -1,6 +1,6 @@
 ﻿namespace Fletch.Input.Model
 {
-    public enum ControllerAxisCode
+    public enum GamepadAxisCode
     {
         LeftTrigger,
         RightTrigger,

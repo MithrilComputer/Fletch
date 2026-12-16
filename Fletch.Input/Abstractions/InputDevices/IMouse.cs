@@ -43,15 +43,13 @@ namespace Fletch.Input.Abstractions.InputDevices
         int WheelDelta { get; }
 
         /// <summary>
-        /// Change in the X position of the mouse cursor since the last update.
+        /// Change in the scroll wheel since the last update.
         /// </summary>
-
         float WheelDeltaNormalized { get; }
 
         /// <summary>
         /// Change in the X position of the mouse cursor since the last update.
         /// </summary>
-
         int DeltaX { get; }
 
         /// <summary>
