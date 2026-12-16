@@ -11,4 +11,8 @@
     <Folder Include="Systems\Axis\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Fletch.Core\Fletch.Core.csproj" />
+  </ItemGroup>
+
 </Project>

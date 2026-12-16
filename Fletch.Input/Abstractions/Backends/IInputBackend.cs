@@ -1,11 +1,8 @@
 ﻿using Fletch.Input.Abstractions.InputDevices;
-using System.Runtime.CompilerServices;
-
-[assembly: InternalsVisibleTo("Fletch.Input.MonoGame")]
 
 namespace Fletch.Input.Abstractions.Backends
 {
-    public interface IInputBackend
+    internal interface IInputBackend
     {
         /// <summary>
         /// The keyboard input device.
@@ -20,7 +17,7 @@ namespace Fletch.Input.Abstractions.Backends
         /// <summary>
         /// All gamepad slots.
         /// </summary>
-        IGamepad[] GamepadSlots { get; }
+        ReadOnlySpan<IGamepad> GamepadSlots { get; }
 
         /// <summary>
         /// The maximum number of supported controllers.

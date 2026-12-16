@@ -1,6 +1,6 @@
 ﻿namespace Fletch.Input.Model.Systems.Axis
 {
-    struct AxisBinding
+    readonly struct AxisBinding
     {
         /// <summary>
         /// The binding's axis name.
@@ -19,8 +19,8 @@
         public ControllerAxisCode ControllerAxisPositive { get; init; }
         public ControllerAxisCode ControllerAxisNegative { get; init; }
 
-        public ControllerButtonCode ControllerButtonPositive { get; init; }
-        public ControllerButtonCode ControllerButtonNegative { get; init; }
+        public GamepadButtonCode ControllerButtonPositive { get; init; }
+        public GamepadButtonCode ControllerButtonNegative { get; init; }
 
         public MouseAxisCode MouseAxisPositive { get; init; }
         public MouseAxisCode MouseAxisNegative { get; init; }

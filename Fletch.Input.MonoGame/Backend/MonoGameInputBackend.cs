@@ -1,11 +1,13 @@
-﻿using Fletch.Input.Abstractions.Backends;
+﻿using Fletch.Core.Math.Geometry;
+using Fletch.Input.Abstractions.Backends;
 using Fletch.Input.Abstractions.InputDevices;
 using Fletch.Input.MonoGame.Devices;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
 namespace Fletch.Input.MonoGame.Backend
 {
-    internal class MonoGameInputBackend : IInputBackend
+    internal class MonoGameInputBackend : IInputBackend, IDisposable
     {
         private readonly MonoGameKeyboard keyboardDevice;
         private readonly MonoGameMouse mouseDevice;
@@ -24,12 +26,12 @@ namespace Fletch.Input.MonoGame.Backend
         /// <summary>
         /// All Gamepad slots.
         /// </summary>
-        public IGamepad[] GamepadSlots => gamepadDevices;
+        public ReadOnlySpan<IGamepad> GamepadSlots => gamepadDevices;
 
         /// <summary>
         /// The maximum number of supported controllers.
         /// </summary>
-        public byte MaxControllerCount { get; private set; }
+        public byte MaxControllerCount { get; } = 4;
 
         /// <summary>
         /// If any gamepad is currently connected.
@@ -51,14 +53,24 @@ namespace Fletch.Input.MonoGame.Backend
         /// </summary>
         public event Action<int>? OnControllerConnected;
 
-        public MonoGameInputBackend(byte maxControllerCount = 4)
+        private EventHandler<EventArgs>? windowResizeHandler;
+
+        private readonly Game game;
+
+        public MonoGameInputBackend(Game game)
         {
+            this.game = game;
+
             keyboardDevice = new MonoGameKeyboard(Keyboard.GetState());
-            mouseDevice = new MonoGameMouse(Mouse.GetState());
 
-            MaxControllerCount = Math.Clamp(maxControllerCount, (byte)0, (byte)4);
+            Vector2Int windowSize = new Vector2Int(game.Window.ClientBounds.Width, game.Window.ClientBounds.Height);
 
-            gamepadDevices = new MonoGameGamepad[maxControllerCount];
+            mouseDevice = new MonoGameMouse(Mouse.GetState(), windowSize);
+
+            windowResizeHandler = (_, _) => mouseDevice.OnWindowResize(windowSize);
+            game.Window.ClientSizeChanged += windowResizeHandler;
+
+            gamepadDevices = new MonoGameGamepad[4];
 
             for (int gamepadSlot = 0; gamepadSlot < gamepadDevices.Length; gamepadSlot++)
             {
@@ -108,6 +120,12 @@ namespace Fletch.Input.MonoGame.Backend
             }
 
             NumberOfConnectedGamepads = connectedGamepadsCount;
+        }
+
+        public void Dispose()
+        {
+            game.Window.ClientSizeChanged -= windowResizeHandler;
+            windowResizeHandler = null;
         }
     }
 }

@@ -58,19 +58,24 @@ namespace Fletch.Input.Abstractions.InputDevices
         /// <summary>
         /// Gets the current state of the specified button.
         /// </summary>
-        bool GetButton(ControllerButtonCode buttonCode);
+        bool GetButton(GamepadButtonCode buttonCode);
 
         /// <summary>
         /// Gets whether the specified button was pressed this frame.
         /// </summary>
         /// <param name="buttonCode"></param>
         /// <returns></returns>
-        bool GetButtonDown(ControllerButtonCode buttonCode);
+        bool GetButtonDown(GamepadButtonCode buttonCode);
 
         /// <summary>
         /// Gets whether the specified button was released this frame.
         /// </summary>
-        bool GetButtonUp(ControllerButtonCode buttonCode);
+        bool GetButtonUp(GamepadButtonCode buttonCode);
+
+        /// <summary>
+        /// Gets the current state of the specified axis.
+        /// </summary>
+        float GetAxis(ControllerAxisCode axis);
 
         /// <summary>
         /// Vibrates the controller continuously until changed or stopped.

@@ -2,7 +2,7 @@
 
 namespace Fletch.Input.Abstractions.InputDevices
 {
-    public interface IMouse
+    internal interface IMouse
     {
         /// <summary>
         /// The current cumulative position of the mouse wheel since the start of the game in ticks.
@@ -27,6 +27,16 @@ namespace Fletch.Input.Abstractions.InputDevices
         int Y { get; }
 
         /// <summary>
+        /// The current normalized X position of the mouse cursor in relation to the window.
+        /// </summary>
+        float NormalizedX { get; }
+
+        /// <summary>
+        /// The current normalized Y position of the mouse cursor in relation to the window.
+        /// </summary>
+        float NormalizedY { get; }
+
+        /// <summary>
         /// The change in the mouse wheel position since the last update.
         /// </summary>
 
@@ -48,6 +58,21 @@ namespace Fletch.Input.Abstractions.InputDevices
         /// Change in the Y position of the mouse cursor since the last update.
         /// </summary>
         int DeltaY { get; }
+
+        /// <summary>
+        /// Normalized change in the X position of the mouse cursor since the last update.
+        /// </summary>
+        float NormalizedDeltaX { get; }
+
+        /// <summary>
+        /// Normalized change in the Y position of the mouse cursor since the last update.
+        /// </summary>
+        float NormalizedDeltaY { get; }
+
+        /// <summary>
+        /// Gets the current state of the specified mouse axis.
+        /// </summary>
+        float GetAxis(MouseAxisCode axis);
 
         /// <summary>
         /// Gets the current state of the specified mouse button.

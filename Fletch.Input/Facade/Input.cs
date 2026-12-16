@@ -1,8 +1,16 @@
-﻿namespace Fletch.Input.Facade
+﻿using Fletch.Input.Abstractions.Backends;
+
+namespace Fletch.Input.Facade
 {
     public static class Input
     {
-        //TODO, make when the GameHost / DI is ready
-        //Use a mini service locator to get the main InputBackend instance
+        private static IInputBackend? inputBackend;
+
+        internal static IInputBackend InputBackend => inputBackend ?? throw new InvalidOperationException("Input has not been initialized.");
+
+        internal static void Initialize(IInputBackend concreteBackend)
+        {
+            inputBackend = concreteBackend;
+        }
     }
 }

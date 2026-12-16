@@ -4,6 +4,10 @@
     {
         MouseX,
         MouseY,
-        ScrollWheel
+        ScrollWheel,
+
+        NormalizedMouseX,
+        NormalizedMouseY,
+        NormalizedScrollWheel,
     }
 }

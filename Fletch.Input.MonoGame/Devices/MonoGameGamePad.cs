@@ -110,10 +110,24 @@ namespace Fletch.Input.MonoGame.Devices
             }
         }
 
+        public float GetAxis(ControllerAxisCode axis)
+        {
+            return axis switch
+            {
+                ControllerAxisCode.LeftThumbstickX => LeftThumbstick.X,
+                ControllerAxisCode.LeftThumbstickY => LeftThumbstick.Y,
+                ControllerAxisCode.RightThumbstickX => RightThumbstick.X,
+                ControllerAxisCode.RightThumbstickY => RightThumbstick.Y,
+                ControllerAxisCode.LeftTrigger => LeftTrigger,
+                ControllerAxisCode.RightTrigger => RightTrigger,
+                _ => 0f,
+            };
+        }
+
         /// <summary>
         /// Gets the current state of the specified controller button.
         /// </summary>
-        public bool GetButton(ControllerButtonCode buttonCode)
+        public bool GetButton(GamepadButtonCode buttonCode)
         {
             return GetButtonFromStateAndCode(currentControllerState, buttonCode);
         }
@@ -121,7 +135,7 @@ namespace Fletch.Input.MonoGame.Devices
         /// <summary>
         /// Gets whether the specified controller button was pressed this frame.
         /// </summary>
-        public bool GetButtonDown(ControllerButtonCode buttonCode)
+        public bool GetButtonDown(GamepadButtonCode buttonCode)
         {
             return GetButtonFromStateAndCode(currentControllerState, buttonCode)
                 && !GetButtonFromStateAndCode(previousControllerState, buttonCode);
@@ -130,7 +144,7 @@ namespace Fletch.Input.MonoGame.Devices
         /// <summary>
         /// Gets whether the specified controller button was released this frame.
         /// </summary>
-        public bool GetButtonUp(ControllerButtonCode buttonCode)
+        public bool GetButtonUp(GamepadButtonCode buttonCode)
         {
             return !GetButtonFromStateAndCode(currentControllerState, buttonCode)
                 && GetButtonFromStateAndCode(previousControllerState, buttonCode);
@@ -162,24 +176,24 @@ namespace Fletch.Input.MonoGame.Devices
             vibrationEndTime = DateTime.UtcNow.AddSeconds(durationSeconds);
         }
 
-        private static bool GetButtonFromStateAndCode(GamePadState gamepadState, ControllerButtonCode buttonCode)
+        private static bool GetButtonFromStateAndCode(GamePadState gamepadState, GamepadButtonCode buttonCode)
         {
             return buttonCode switch
             {
-                ControllerButtonCode.A => gamepadState.Buttons.A == ButtonState.Pressed,
-                ControllerButtonCode.B => gamepadState.Buttons.B == ButtonState.Pressed,
-                ControllerButtonCode.X => gamepadState.Buttons.X == ButtonState.Pressed,
-                ControllerButtonCode.Y => gamepadState.Buttons.Y == ButtonState.Pressed,
-                ControllerButtonCode.LeftBumper => gamepadState.Buttons.LeftShoulder == ButtonState.Pressed,
-                ControllerButtonCode.RightBumper => gamepadState.Buttons.RightShoulder == ButtonState.Pressed,
-                ControllerButtonCode.Back => gamepadState.Buttons.Back == ButtonState.Pressed,
-                ControllerButtonCode.Start => gamepadState.Buttons.Start == ButtonState.Pressed,
-                ControllerButtonCode.LeftStick => gamepadState.Buttons.LeftStick == ButtonState.Pressed,
-                ControllerButtonCode.RightStick => gamepadState.Buttons.RightStick == ButtonState.Pressed,
-                ControllerButtonCode.DPadUp => gamepadState.DPad.Up == ButtonState.Pressed,
-                ControllerButtonCode.DPadDown => gamepadState.DPad.Down == ButtonState.Pressed,
-                ControllerButtonCode.DPadLeft => gamepadState.DPad.Left == ButtonState.Pressed,
-                ControllerButtonCode.DPadRight => gamepadState.DPad.Right == ButtonState.Pressed,
+                GamepadButtonCode.A => gamepadState.Buttons.A == ButtonState.Pressed,
+                GamepadButtonCode.B => gamepadState.Buttons.B == ButtonState.Pressed,
+                GamepadButtonCode.X => gamepadState.Buttons.X == ButtonState.Pressed,
+                GamepadButtonCode.Y => gamepadState.Buttons.Y == ButtonState.Pressed,
+                GamepadButtonCode.LeftBumper => gamepadState.Buttons.LeftShoulder == ButtonState.Pressed,
+                GamepadButtonCode.RightBumper => gamepadState.Buttons.RightShoulder == ButtonState.Pressed,
+                GamepadButtonCode.Back => gamepadState.Buttons.Back == ButtonState.Pressed,
+                GamepadButtonCode.Start => gamepadState.Buttons.Start == ButtonState.Pressed,
+                GamepadButtonCode.LeftStick => gamepadState.Buttons.LeftStick == ButtonState.Pressed,
+                GamepadButtonCode.RightStick => gamepadState.Buttons.RightStick == ButtonState.Pressed,
+                GamepadButtonCode.DPadUp => gamepadState.DPad.Up == ButtonState.Pressed,
+                GamepadButtonCode.DPadDown => gamepadState.DPad.Down == ButtonState.Pressed,
+                GamepadButtonCode.DPadLeft => gamepadState.DPad.Left == ButtonState.Pressed,
+                GamepadButtonCode.DPadRight => gamepadState.DPad.Right == ButtonState.Pressed,
                 _ => false,
             };
         }

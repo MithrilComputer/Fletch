@@ -3,7 +3,7 @@
     /// <summary>
     /// All the button codes for a standard game controller.
     /// </summary>
-    public enum ControllerButtonCode
+    public enum GamepadButtonCode
     {
         A = 0,
         B = 1,

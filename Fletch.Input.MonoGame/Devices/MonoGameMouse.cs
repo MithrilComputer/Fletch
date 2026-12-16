@@ -1,6 +1,9 @@
-﻿using Fletch.Input.Abstractions.InputDevices;
+﻿using Fletch.Core.Math.Geometry;
+using Fletch.Input.Abstractions.InputDevices;
 using Fletch.Input.Model;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using System.Numerics;
 
 namespace Fletch.Input.MonoGame.Devices
 {
@@ -8,6 +11,9 @@ namespace Fletch.Input.MonoGame.Devices
     {
         private MouseState currentMouseState;
         private MouseState previousMouseState;
+
+        private Vector2Int windowResolution;
+
 
         /// <summary>
         /// The current visibility state of the mouse cursor.
@@ -32,10 +38,23 @@ namespace Fletch.Input.MonoGame.Devices
         public int Y => currentMouseState.Y;
 
         /// <summary>
+        /// The current normalized X position of the mouse cursor in relation to the window.
+        /// </summary>
+        public float NormalizedX => currentMouseState.X / windowResolution.X;
+
+        /// <summary>
+        /// The current normalized Y position of the mouse cursor in relation to the window.
+        /// </summary>
+        public float NormalizedY => currentMouseState.Y / windowResolution.Y;
+
+        /// <summary>
         /// The change in the mouse wheel position since the last update.
         /// </summary>
         public int WheelDelta => currentMouseState.ScrollWheelValue - previousMouseState.ScrollWheelValue;
 
+        /// <summary>
+        /// The normalized change in the mouse wheel position since the last update.
+        /// </summary>
         public float WheelDeltaNormalized => WheelDelta / 120f;
 
         /// <summary>
@@ -48,10 +67,36 @@ namespace Fletch.Input.MonoGame.Devices
         /// </summary>
         public int DeltaY => currentMouseState.Y - previousMouseState.Y;
 
-        public MonoGameMouse(MouseState initialState)
+        /// <summary>
+        /// Normalized change in the X position of the mouse cursor since the last update.
+        /// </summary>
+        public float NormalizedDeltaX => (currentMouseState.X - previousMouseState.X) / windowResolution.X;
+
+        /// <summary>
+        /// Normalized change in the Y position of the mouse cursor since the last update.
+        /// </summary>
+        public float NormalizedDeltaY => (currentMouseState.Y - previousMouseState.Y) / windowResolution.Y;
+
+        public MonoGameMouse(MouseState initialState, Vector2Int windowResolution)
         {
             currentMouseState = initialState;
             previousMouseState = initialState;
+
+            this.windowResolution = windowResolution;
+        }
+
+        public float GetAxis(MouseAxisCode axis)
+        {
+            return axis switch
+            {
+                MouseAxisCode.MouseX => DeltaX,
+                MouseAxisCode.MouseY => DeltaY,
+                MouseAxisCode.ScrollWheel => WheelDelta,
+                MouseAxisCode.NormalizedMouseX => NormalizedDeltaX,
+                MouseAxisCode.NormalizedMouseY => NormalizedDeltaY,
+                MouseAxisCode.NormalizedScrollWheel => WheelDeltaNormalized,
+                _ => 0f,
+            };
         }
 
         /// <summary>
@@ -91,6 +136,11 @@ namespace Fletch.Input.MonoGame.Devices
             bool previous = GetButtonFromCode(previousMouseState, buttonCode);
 
             return !current && previous;
+        }
+
+        public void OnWindowResize(Vector2Int windowSize)
+        {
+            windowResolution = windowSize;
         }
 
         /// <summary>
