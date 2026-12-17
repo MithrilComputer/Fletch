@@ -15,7 +15,6 @@ using Fletch.Hosting.Abstractions.Game;
 using Fletch.Hosting.API;
 using Fletch.Hosting.Contexts;
 using Fletch.Input.Abstractions.Backends;
-using Fletch.Input.API;
 using Fletch.Input.MonoGame.Backend;
 using Fletch.Physics.Abstractions.Backends;
 using Fletch.Physics.Box2D.Backend;
@@ -109,7 +108,6 @@ namespace Fletch.Platform.MonoGame
             services.AddSingleton<IFletchGame, TGame>();
 
             services.AddSingleton(sp => new RenderingResources(sp.GetRequiredService<IRenderingBackend>()));
-            services.AddSingleton(sp => new InputService(sp.GetRequiredService<IInputBackend>()));
             services.AddSingleton(sp => new SceneManager(sp.GetRequiredService<ISceneFactory>()));
             services.AddSingleton(sp => new ApplicationLifetime(sp.GetRequiredService<IApplicationLifetime>()));
 

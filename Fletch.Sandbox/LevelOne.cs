@@ -4,6 +4,7 @@ using Fletch.Core.Colors;
 using Fletch.Core.Time;
 using Fletch.Engine.Hierarchy.Objects;
 using Fletch.Hosting.Abstractions.Contexts;
+using Fletch.Input.Facade;
 using Fletch.Physics.Components;
 using Fletch.Physics.Components.CollisionShapes;
 using Fletch.Physics.Model;
@@ -53,7 +54,7 @@ namespace Fletch.Sandbox
 
         private void Update(FrameTime frameTime)
         {
-            UpdateZoom(input.Mouse.WheelDeltaNormalized);
+            UpdateZoom(Mouse.NormalizedWheelDelta);
 
             scrollingSystem.UpdateWorld(frameTime.Delta);
 

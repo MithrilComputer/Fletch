@@ -1,7 +1,6 @@
 ﻿using Fletch.Engine.Systems.Scenes;
 using Fletch.Hosting.Abstractions.Contexts;
 using Fletch.Hosting.API;
-using Fletch.Input.API;
 using Fletch.Platform.Abstractions.Paths;
 using Fletch.Rendering.Abstractions.Drawing;
 using Fletch.Rendering.Abstractions.Factories;
@@ -20,7 +19,6 @@ namespace Fletch.Sandbox.Abstractions
 
         protected readonly IDebugRenderer debugRenderer;
         protected readonly SceneManager sceneManager;
-        protected readonly InputService input;
         protected readonly IPathProvider pathProvider;
         protected readonly ApplicationLifetime applicationLifetime;
 
@@ -33,7 +31,6 @@ namespace Fletch.Sandbox.Abstractions
             textureFactory = gameContext.Rendering.TextureFactory;
             debugRenderer = gameContext.Rendering.DebugRenderer;
             fontFactory = gameContext.Rendering.FontFactory;
-            input = gameContext.Input;
             pathProvider = gameContext.PathProvider;
             applicationLifetime = gameContext.ApplicationLifetime;
 

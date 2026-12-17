@@ -4,6 +4,7 @@ using Fletch.Engine.Systems.Scenes;
 using Fletch.Hosting.Abstractions.Contexts;
 using Fletch.Hosting.Abstractions.Game;
 using Fletch.Input.Abstractions.Backends;
+using Fletch.Input.Facade;
 using Fletch.Platform.Abstractions.Contexts;
 using Fletch.Rendering.Abstractions.Backends;
 using Fletch.Runtime.Abstractions.Hosting;
@@ -26,14 +27,21 @@ namespace Fletch.Runtime.Hosting
 
         public bool IsInitialized { get; private set; } = false;
 
-        public FletchRuntime(IPlatformContext platformContext, SceneManager sceneManager, IFletchGame game, IGameContext gameContext)
+        public FletchRuntime(IPlatformContext platformContext, SceneManager sceneManager, IFletchGame game, IGameContext gameContext, IInputBackend inputBackend)
         {
             renderingBackend = platformContext.RenderingBackend;
-            inputBackend = platformContext.InputBackend;
+            this.inputBackend = inputBackend;
 
             this.gameContext = gameContext;
             this.sceneManager = sceneManager;
             this.game = game;
+
+            PreInitialization(inputBackend);
+        }
+
+        private void PreInitialization(IInputBackend inputBackend)
+        {
+            InputService.Initialize(inputBackend);
         }
 
         public void Initialize()

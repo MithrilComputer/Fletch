@@ -4,7 +4,7 @@ using Fletch.Core.Time;
 using Fletch.Engine.Components;
 using Fletch.Engine.Hierarchy.Objects;
 using Fletch.Hosting.Abstractions.Contexts;
-using Fletch.Input.API;
+using Fletch.Input.Facade;
 using Fletch.Input.Model;
 using Fletch.Physics.Abstractions.CollisionShapes;
 using Fletch.Physics.Components;
@@ -145,13 +145,11 @@ namespace Fletch.Sandbox.Scripts
 
         private void HandleInput()
         {
-            InputService input = context.Input;
-
             if (
-                input.Keyboard.GetKeyDown(KeyCode.Space) ||
-                input.Mouse.GetButtonDown(MouseButtonCode.Left) ||
-                input.Keyboard.GetKeyDown(KeyCode.W) ||
-                input.Keyboard.GetKeyDown(KeyCode.Up)
+                Keyboard.GetKeyDown(KeyCode.Space) ||
+                Mouse.GetButtonDown(MouseButtonCode.Left) ||
+                Keyboard.GetKeyDown(KeyCode.W) ||
+                Keyboard.GetKeyDown(KeyCode.Up)
                 )
             {
                 JumpPressed = true;
@@ -162,10 +160,10 @@ namespace Fletch.Sandbox.Scripts
             }
 
             if (
-                input.Keyboard.GetKeyDown(KeyCode.S) ||
-                input.Mouse.GetButtonDown(MouseButtonCode.Right) ||
-                input.Keyboard.GetKeyDown(KeyCode.LeftControl) ||
-                input.Keyboard.GetKeyDown(KeyCode.Down)
+                Keyboard.GetKeyDown(KeyCode.S) ||
+                Mouse.GetButtonDown(MouseButtonCode.Right) ||
+                Keyboard.GetKeyDown(KeyCode.LeftControl) ||
+                Keyboard.GetKeyDown(KeyCode.Down)
                 )
             {
                 DownDashPressed = true;
